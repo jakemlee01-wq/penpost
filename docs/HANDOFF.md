@@ -18,6 +18,18 @@ Status as of 2026-11-26 (updated after the first deployment). This brief is self
 - **Next task once the secrets are in:** build order step 4. Run one small real problem end to end through the deployed Worker. Then check that it doesn't stall from the Free plan's CPU limit (section 12, item 2), compare the logged cost (`events` table) with the Anthropic and Google dashboards, and fix any prompts whose replies don't parse as JSON.
 - **Update 2026-11-26, later:** the secrets are in, Jake set $5 spend limits per model key, and the branch is merged to `main` (fast-forward, now `c0462a4` or later).
   - **The site is live on penpost.co** (deploy run 70, 2026-11-26). Jake re-enabled the "Test, build, deploy" workflow, which had been disabled manually, and Pages is set to Source "GitHub Actions" with the custom domain penpost.co. www.penpost.co redirects to penpost.co. The built bundle points at the Worker URL. Pushes to `main` should now deploy on their own; if one doesn't, run the workflow by hand.
+- **Update 2026-11-30: Jake's brief "PenPost Claude Code Update: Fixes, Teams, Pricing"** (four parts).
+  - **Part 1 (fixes): done**, see the next bullet.
+  - **Part 2 (team-view data): done and deployed** (commit `4c88d0f`, migration `0003_team_view.sql`). Logic lives in `worker/src/team.ts`.
+    - **Teams:** the planner tags every model step with a team. Any job with two or more model steps must use at least two teams, or code sends the plan back.
+    - **Characters:** a fixed cast in the `characters` table: a lead "Morgan" (multi-step jobs only), makers per team ("Ada", "Ben", …) and one reviewer "Quinn". The reviewer has no team and is always played by the model that didn't make the step.
+    - **Event lines:** every event has `now_line`, plus `next_line` and `waiting_on` where they apply. Model-call events are written at the start of the call and filled in when it ends.
+    - **Handoffs:** each one is its own event: maker to reviewer, reviewer to the next team, back to the maker with notes, to the final sign-off, and to the owner.
+    - **Owner steps:** stored as rows in the `owner_steps` table, from the plan's user and blocker steps and from makers' `owner_steps` lists. Only the accepted attempt's items are kept.
+    - **Site:** shows the teams, who makes and who reviews each step, a "Your steps" list, and the feed lines. No visual redesign yet.
+  - **Part 3 (pricing): design note only, nothing built.** It's a Claude Doc: https://claude.ai/artifact/WGpAGgoZ48EUpC8Yjoj78t. It's waiting for Jake's decisions, and Stripe stays unconnected until he approves.
+  - **Part 4 (regression set):** the cases are in `tests/regression/cases.json` and `npm run regress` runs them (it needs `PENPOST_ACCESS_CODE`). Reports go to `regression-results/`, which git ignores. The Worker also accepts the access code as `Authorization: Bearer`. The runner was verified against a local Worker. A live run costs real money and is waiting for Jake's OK.
+  - **Tests:** 53 in total, including `tests/team.test.ts`.
 - **Fixes from three live runs (commit `221eaeb`, deployed with migration `0002_estimates.sql`):**
   - **Output limit:** Gemini gets an explicit `thinkingLevel`: `low` for making, `medium` for checking (Gemini 3 caps thinking by level; `thinkingBudget` is legacy). A redo of a failed step gets 24k tokens. A reply cut off at the limit is retried once with double the room, up to 64k and within the cap. Failed calls log and charge whatever usage the provider reported.
   - **Idle time:** counts only while a project is active.

@@ -8,7 +8,7 @@
  *   POST /api/projects/:id/start       {confirmed}        (start the paid solve)
  *   POST /api/projects/:id/resume      {capUsd?}          (Jake clears an escalation)
  *
- * Every request must carry the x-access-code header while payments are out of scope.
+ * Every request must carry the access code (x-access-code, or Authorization: Bearer) while payments are out of scope.
  * Execution: every user action queues a message on STEPS. The queue consumer advances that
  * project by one step and, if it is still active, queues the next step, so the loop runs as
  * fast as the models answer. A queue consumer may run up to 15 minutes, so long model calls
@@ -52,7 +52,10 @@ export async function handle(req: Request, env: Env, _ctx?: Pick<ExecutionContex
   if (req.method === "OPTIONS") return new Response(null, { status: allowed.includes(origin) ? 204 : 403, headers });
   if (origin && !allowed.includes(origin)) return json({ error: "origin not allowed" }, 403, {});
   if (!env.ACCESS_CODE) return json({ error: "server not configured" }, 503, headers);
-  if (!same(req.headers.get("x-access-code") ?? "", env.ACCESS_CODE)) return json({ error: "wrong access code" }, 401, headers);
+  // The site sends x-access-code; scripts (like the regression runner) may send Authorization: Bearer.
+  const bearer = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const given = req.headers.get("x-access-code") || bearer;
+  if (!same(given, env.ACCESS_CODE)) return json({ error: "wrong access code" }, 401, headers);
 
   const parts = url.pathname.replace(/\/+$/, "").split("/").filter(Boolean); // ["api","projects",id?,action?]
   if (parts[0] !== "api" || parts[1] !== "projects" || parts.length > 4) return json({ error: "not found" }, 404, headers);

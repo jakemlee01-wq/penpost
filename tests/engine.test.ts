@@ -230,7 +230,7 @@ describe("guardrails", () => {
 
 describe("scheduling", () => {
   it("works independent steps in parallel, up to the limit", async () => {
-    const steps = [1, 2, 3, 4].map((n) => ({ title: `S${n}`, detail: "d", check: "c", kind: "write", bucket: "model", depends_on: [] }));
+    const steps = [1, 2, 3, 4].map((n) => ({ title: `S${n}`, detail: "d", check: "c", kind: "write", bucket: "model", team: n % 2 ? "Research" : "Writing", depends_on: [] }));
     const h = harness(
       { intake: [INTAKE], plan: [{ steps }], review: [{ approved: true }], make: [{ artifact: "a", notes: "", needs_human: null }] },
       { PARALLEL_STEPS: "3" },
@@ -313,6 +313,14 @@ describe("HTTP", () => {
       ...init,
       headers: { origin: init.origin ?? "https://penpost.co", "x-access-code": init.code ?? "letmein", "content-type": "application/json" },
     });
+
+  it("accepts the access code as a Bearer token, for scripts", async () => {
+    const h = harness({});
+    const bearer = (code: string) =>
+      new Request("https://api.example/api/projects/nope", { headers: { authorization: `Bearer ${code}` } });
+    expect((await handle(bearer("letmein"), h.env, ctx, h.d)).status).toBe(404); // authorised; the project just doesn't exist
+    expect((await handle(bearer("wrong"), h.env, ctx, h.d)).status).toBe(401);
+  });
 
   it("requires the access code and an allowed origin", async () => {
     const h = harness({});

@@ -167,7 +167,7 @@ describe("2. idle time only counts while the project is active", () => {
   it("treats a failed call in older logs as the stop", () => {
     // Shape of the plumbing run: solving starts at 0, a 125 s call fails at 245 s, nothing after.
     const e = (id: number, actor: string, action: string, s: number, f: number, outcome: string | null) =>
-      ({ id, step_id: null, actor, model: null, action, started_at: s, finished_at: f, tokens_in: 0, tokens_out: 0, cost_usd: 0, outcome, note: null });
+      ({ id, step_id: null, actor, model: null, action, started_at: s, finished_at: f, tokens_in: 0, tokens_out: 0, cost_usd: 0, outcome, note: null, character_id: null, team: null, now_line: null, next_line: null, waiting_on: null, handoff_from: null, handoff_to: null, handed_over: null });
     const events = [
       e(1, "user", "start", 0, 0, "ok"),
       e(2, "B", "make", 1_000, 23_000, "ok"),

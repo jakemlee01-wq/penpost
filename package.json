@@ -12,7 +12,8 @@
     "worker:dev": "wrangler dev --config worker/wrangler.toml",
     "worker:deploy": "wrangler deploy --config worker/wrangler.toml",
     "db:migrate:local": "wrangler d1 migrations apply penpost-solver --local --config worker/wrangler.toml",
-    "db:migrate:remote": "wrangler d1 migrations apply penpost-solver --remote --config worker/wrangler.toml"
+    "db:migrate:remote": "wrangler d1 migrations apply penpost-solver --remote --config worker/wrangler.toml",
+    "regress": "node scripts/regress.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261125.1",

@@ -48,9 +48,9 @@ export function harness(script: Partial<Record<"intake" | "plan" | "review" | "m
 export const INTAKE = { problem: "Need a CSV dedupe script", solution: "A Python script that removes duplicate rows", acceptance: ["Script removes exact duplicate rows", "Usage is documented"] };
 export const PLAN = {
   steps: [
-    { title: "Write the script", detail: "Python, stdlib only", check: "Removes duplicate rows, keeps order", kind: "build", bucket: "model", depends_on: [], est_tokens: 1500 },
+    { title: "Write the script", detail: "Python, stdlib only", check: "Removes duplicate rows, keeps order", kind: "build", bucket: "model", team: "Technology", depends_on: [], est_tokens: 1500 },
     { title: "Create a GitHub repo", detail: "User creates it", check: "Repo exists", kind: "build", bucket: "user", depends_on: [], est_tokens: 0 },
-    { title: "Write the README", detail: "Usage docs", check: "Explains usage with an example", kind: "write", bucket: "model", depends_on: [1, 2], est_tokens: 800 },
+    { title: "Write the README", detail: "Usage docs", check: "Explains usage with an example", kind: "write", bucket: "model", team: "Writing", depends_on: [1, 2], est_tokens: 800 },
   ],
   note: "",
 };

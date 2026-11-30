@@ -216,10 +216,18 @@ function render(p: ProjectView): string {
 function progress(p: ProjectView): string {
   const modelSteps = p.steps.filter((s) => s.bucket === "model");
   const passed = modelSteps.filter((s) => s.status === "passed").length;
-  const feed = p.events
-    .filter((e) => ["make", "check", "final_check", "plan", "plan_review", "intake", "queue_empty", "escalate", "stopped", "error", "start", "resume"].includes(e.action))
-    .slice()
-    .reverse();
+  // Every line in the feed comes from a stored event; older events without a line fall back
+  // to a description built from the event's own fields.
+  const feed = p.events.slice().reverse();
+  const teamName = (slug: string | null) => p.teams.find((t) => t.slug === slug)?.name ?? null;
+  const crew = p.teams
+    .map((t) => {
+      const makers = p.characters.filter((c) => c.role === "maker" && c.team === t.slug).map((c) => c.name);
+      return `${esc(t.name)}${makers.length ? ` (${esc(makers.join(", "))})` : ""}`;
+    })
+    .join(", ");
+  const lead = p.characters.find((c) => c.role === "lead");
+  const reviewer = p.characters.find((c) => c.role === "reviewer");
   return `
     <h2>Progress</h2>
     <div class="stats">
@@ -227,13 +235,23 @@ function progress(p: ProjectView): string {
       <div class="stat"><b>${usd(p.spentUsd)}</b><span>cost so far (project cap ${usd(p.projectCapUsd)})</span></div>
       <div class="stat"><b>${mins(p.idle.A)} / ${mins(p.idle.B)}</b><span>idle time, Model A / B</span></div>
     </div>
+    ${
+      p.teams.length
+        ? `<p class="small muted">${p.teams.length === 1 ? "Team" : "Teams"}: ${crew}.${lead ? ` Lead: ${esc(lead.name)}.` : ""}${reviewer ? ` Reviewer: ${esc(reviewer.name)}, always the model that didn't make the step.` : ""}</p>`
+        : ""
+    }
     <h2>Steps</h2>
-    ${p.steps.map(stepCard).join("")}
+    ${p.steps.map((s) => stepCard(s, teamName(s.team))).join("")}
+    ${ownerList(p)}
     <h2>Activity</h2>
     <ul class="feed">${feed
       .map(
         (e) => `<li><time>${clock(e.startedAt)}</time>
-          <span>${esc(describe(e.actor, e.action, e.stepIdx))}${e.outcome && e.outcome !== "ok" ? ` <span class="pill ${esc(e.outcome)}">${esc(e.outcome)}</span>` : ""}${e.note ? `<br><span class="small muted">${esc(e.note)}</span>` : ""}</span>
+          <span>${esc(e.now ?? describe(e.actor, e.action, e.stepIdx))}${
+            e.outcome === "running" ? ` <span class="pill retry">in progress</span>` : e.outcome && e.outcome !== "ok" ? ` <span class="pill ${esc(e.outcome)}">${esc(e.outcome)}</span>` : ""
+          }${e.waitingOn ? `<br><span class="small muted">Waiting on ${esc(e.waitingOn)}</span>` : ""}${
+            e.next && e.outcome === "running" ? `<br><span class="small muted">Next: ${esc(e.next)}</span>` : ""
+          }${e.note && e.action !== "queue_empty" && e.action !== "plan_verdict" && e.action !== "escalate" && e.action !== "stopped" ? `<br><span class="small muted">${esc(e.note)}</span>` : ""}</span>
           <span class="cost">${e.costUsd ? usd(e.costUsd) : ""}</span></li>`,
       )
       .join("")}</ul>`;
@@ -259,11 +277,31 @@ function describe(actor: string, action: string, step: number | null): string {
   return `${who} ${verbs[action] ?? action}`;
 }
 
-function stepCard(s: StepView): string {
+function ownerList(p: ProjectView): string {
+  if (!p.ownerSteps.length) return "";
+  return `<h2>Your steps</h2>
+    <p class="small muted">Only you can do these. Nothing here has been done for you.</p>
+    <ul>${p.ownerSteps
+      .map(
+        (o) =>
+          `<li><b>${esc(o.title)}</b>${o.blocker ? ' <span class="pill fail">needs a person</span>' : ""}${o.stepIdx ? ` <span class="small muted">(step ${o.stepIdx})</span>` : ""}${
+            o.detail ? `<br><span class="small muted">${esc(o.detail)}</span>` : ""
+          }</li>`,
+      )
+      .join("")}</ul>`;
+}
+
+function stepCard(s: StepView, team: string | null): string {
   const label = s.bucket === "model" ? s.status : s.bucket === "blocker" ? "needs a person" : "yours";
+  const who =
+    s.bucket !== "model"
+      ? "You handle this"
+      : s.makerName
+        ? `${esc(s.makerName)}${team ? ` (${esc(team)})` : ""} makes with ${esc(s.maker)}, ${esc(s.checkerName ?? "the reviewer")} reviews with ${esc(s.checker)}`
+        : `${esc(s.maker)} makes, ${esc(s.checker)} checks`;
   return `<div class="card step">
     <div class="step-head"><b>${s.idx}. ${esc(s.title)}</b><span class="pill ${esc(s.status)}">${esc(label)}</span></div>
-    <span class="small muted">${s.bucket === "model" ? `${esc(s.maker)} makes, ${esc(s.checker)} checks` : "You handle this"}${s.rounds ? ` · ${s.rounds} failed check${s.rounds === 1 ? "" : "s"}` : ""}</span>
+    <span class="small muted">${who}${s.rounds ? ` · ${s.rounds} failed check${s.rounds === 1 ? "" : "s"}` : ""}</span>
     <span class="small"><b>Check:</b> ${esc(s.check)}</span>
     ${s.checkerNotes && s.status !== "passed" ? `<span class="small error">Checker: ${esc(s.checkerNotes)}</span>` : ""}
     ${s.artifact ? `<details id="art-${s.idx}"><summary>Show the work</summary><pre>${esc(s.artifact)}</pre>${s.evidence ? `<p class="small muted">Evidence: ${esc(s.evidence)}</p>` : ""}</details>` : ""}

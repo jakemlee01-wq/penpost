@@ -57,13 +57,46 @@ export interface ProjectView {
   escalation: string | null;
   /** For a stopped project: what Resume will do, in plain words. */
   resumePlan: string | null;
+  /** Team view data. Every name and line here comes from stored plan data or a real event. */
+  teams: TeamView[];
+  characters: CharacterView[];
+  ownerSteps: OwnerStepView[];
   steps: StepView[];
   events: EventView[];
   idle: IdleView;
 }
 
+export interface TeamView {
+  slug: string;
+  name: string;
+  purpose: string | null;
+}
+
+export interface CharacterView {
+  id: string;
+  name: string;
+  role: "lead" | "maker" | "reviewer";
+  team: string | null;
+  /** The model that plays this character; null for the reviewer, whose model varies by step. */
+  model: string | null;
+}
+
+export interface OwnerStepView {
+  /** "plan": a step only the person can do; "work": an action listed in the delivered work. */
+  source: "plan" | "work";
+  stepIdx: number | null;
+  title: string;
+  detail: string | null;
+  /** Needs a real person for legal, tax or registration matters. */
+  blocker: boolean;
+}
+
 export interface StepView {
   idx: number;
+  /** Team slug; null for the person's own steps. */
+  team: string | null;
+  makerName: string | null;
+  checkerName: string | null;
   title: string;
   detail: string;
   check: string;
@@ -91,6 +124,17 @@ export interface EventView {
   costUsd: number;
   outcome: string | null;
   note: string | null;
+  characterId: string | null;
+  characterName: string | null;
+  team: string | null;
+  /** Plain-language lines: what is happening, what comes next, what it waits on. */
+  now: string | null;
+  next: string | null;
+  waitingOn: string | null;
+  /** Handoff events only. */
+  handoffFrom: string | null;
+  handoffTo: string | null;
+  handedOver: string | null;
 }
 
 export interface IdleView {

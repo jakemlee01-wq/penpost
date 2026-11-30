@@ -8,6 +8,17 @@ import { estimate, type PlanStep } from "./estimate";
 import { cost, modelConfig, ModelError, parseJson, type ModelCaller, type ModelConfig, type Role, type ThinkingLevel, type Usage } from "./models";
 import * as P from "./prompts";
 import {
+  buildCast,
+  leadOf,
+  makerFor,
+  needsMoreTeams,
+  resolveTeams,
+  reviewerOf,
+  teamLabel,
+  type Character,
+  type TeamDef,
+} from "./team";
+import {
   ACTIVE_STATUSES,
   type ChecklistItem,
   type EventView,
@@ -65,6 +76,8 @@ interface StepRow {
   maker_notes: string | null;
   checker_notes: string | null;
   evidence: string | null;
+  team: string | null;
+  owner_steps_json: string | null;
 }
 
 interface EventRow {
@@ -80,6 +93,14 @@ interface EventRow {
   cost_usd: number;
   outcome: string | null;
   note: string | null;
+  character_id: string | null;
+  team: string | null;
+  now_line: string | null;
+  next_line: string | null;
+  waiting_on: string | null;
+  handoff_from: string | null;
+  handoff_to: string | null;
+  handed_over: string | null;
 }
 
 /** Thrown to stop the current run after the project has been escalated or failed. */
@@ -173,13 +194,25 @@ interface LogEntry {
   costUsd?: number;
   outcome?: string | null;
   note?: string | null;
+  /** Who did it (team view). */
+  character?: Character | null;
+  team?: string | null;
+  /** Plain-language lines shown in the activity feed. */
+  now?: string | null;
+  next?: string | null;
+  waiting?: string | null;
+  /** Handoff events: from and to (team slug, 'reviewer', 'final' or 'owner') and what moved. */
+  from?: string | null;
+  to?: string | null;
+  handed?: string | null;
 }
 
-async function log(d: Deps, projectId: string, e: LogEntry): Promise<void> {
-  await db(d)
+async function log(d: Deps, projectId: string, e: LogEntry): Promise<number> {
+  const r = await db(d)
     .prepare(
-      `INSERT INTO events (project_id, step_id, actor, provider, model, action, started_at, finished_at, tokens_in, tokens_out, cost_usd, outcome, note)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO events (project_id, step_id, actor, provider, model, action, started_at, finished_at, tokens_in, tokens_out, cost_usd, outcome, note,
+         character_id, team, now_line, next_line, waiting_on, handoff_from, handoff_to, handed_over)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
     )
     .bind(
       projectId,
@@ -195,22 +228,57 @@ async function log(d: Deps, projectId: string, e: LogEntry): Promise<void> {
       e.costUsd ?? 0,
       e.outcome ?? null,
       e.note ?? null,
+      e.character?.id ?? null,
+      e.team ?? e.character?.team ?? null,
+      e.now ?? null,
+      e.next ?? null,
+      e.waiting ?? null,
+      e.from ?? null,
+      e.to ?? null,
+      e.handed ?? null,
     )
+    .first<{ id: number }>();
+  return r?.id ?? 0;
+}
+
+/** Fill in a call event once it finishes. */
+async function finishEvent(
+  d: Deps,
+  id: number,
+  f: { finishedAt: number; tokensIn?: number; tokensOut?: number; costUsd?: number; outcome: string; note?: string | null },
+): Promise<void> {
+  await db(d)
+    .prepare("UPDATE events SET finished_at = ?, tokens_in = ?, tokens_out = ?, cost_usd = ?, outcome = ?, note = ? WHERE id = ?")
+    .bind(f.finishedAt, f.tokensIn ?? 0, f.tokensOut ?? 0, f.costUsd ?? 0, f.outcome, f.note ?? null, id)
     .run();
+}
+
+/** Short form of a step title for one-line descriptions. */
+const short = (t: string, n = 80) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+
+async function loadCast(d: Deps, projectId: string): Promise<{ teams: TeamDef[]; cast: Character[] }> {
+  const teams = (await db(d).prepare("SELECT slug, name, purpose, ord FROM teams WHERE project_id = ? ORDER BY ord").bind(projectId).all<TeamDef>()).results;
+  const cast = (
+    await db(d)
+      .prepare("SELECT id, name, role, team, provider, model, ord FROM characters WHERE project_id = ? ORDER BY ord")
+      .bind(projectId)
+      .all<Character>()
+  ).results;
+  return { teams, cast };
 }
 
 // ---------------------------------------------------------------- guardrails
 
 async function escalate(d: Deps, p: ProjectRow, reason: string): Promise<never> {
   await setProject(d, p.id, { status: "escalated", resume_status: p.status, escalation: reason });
-  await log(d, p.id, { actor: "system", action: "escalate", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: reason });
+  await log(d, p.id, { actor: "system", action: "escalate", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: reason, now: `Paused for Jake: ${short(reason, 160)}`, next: "Waiting for Jake to resume it" });
   await recordOutcome(d, p.id, "escalated");
   throw new Halt(reason);
 }
 
 async function fail(d: Deps, p: ProjectRow, reason: string): Promise<never> {
   await setProject(d, p.id, { status: "failed", resume_status: p.status, escalation: reason });
-  await log(d, p.id, { actor: "system", action: "stopped", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: reason });
+  await log(d, p.id, { actor: "system", action: "stopped", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: reason, now: `Stopped after an error: ${short(reason, 160)}`, next: "Waiting for Jake to resume it" });
   await recordOutcome(d, p.id, "failed");
   throw new Halt(reason);
 }
@@ -244,6 +312,10 @@ interface CallOpts {
   maxTokens?: number;
   /** Gemini thinking level; ignored by Anthropic. */
   thinking?: ThinkingLevel;
+  /** Team view: who is doing this, and the plain-language lines for the feed. */
+  character?: Character | null;
+  now?: string;
+  next?: string;
 }
 
 async function charge(d: Deps, p: ProjectRow, usd: number): Promise<void> {
@@ -270,7 +342,19 @@ async function call<T>(
   let allowance = Math.min(opts.maxTokens ?? s.maxTokens, s.outputCeiling);
   for (let attempt = 1; ; attempt++) {
     const startedAt = now(d);
-    const base = { stepId, actor: cfg.role, cfg, action, startedAt };
+    // The event is written when the call starts (so the feed can show what is happening now)
+    // and filled in when it finishes.
+    const evId = await log(d, p.id, {
+      stepId,
+      actor: cfg.role,
+      cfg,
+      action,
+      startedAt,
+      outcome: "running",
+      character: opts.character,
+      now: attempt > 1 && opts.now ? `${opts.now} (again, with more room)` : opts.now,
+      next: opts.next,
+    });
     let res: Awaited<ReturnType<ModelCaller>>;
     try {
       res = await d.callModel(cfg, { ...prompt, maxTokens: allowance, thinking: opts.thinking });
@@ -280,8 +364,7 @@ async function call<T>(
       const why = err instanceof ModelError ? err.message : `API error: ${(err as Error).message}`;
       const bigger = Math.min(allowance * 2, s.outputCeiling);
       const retry = err instanceof ModelError && err.kind === "max_tokens" && attempt === 1 && bigger > allowance;
-      await log(d, p.id, {
-        ...base,
+      await finishEvent(d, evId, {
         finishedAt: now(d),
         tokensIn: usage?.tokensIn ?? 0,
         tokensOut: usage?.tokensOut ?? 0,
@@ -304,10 +387,10 @@ async function call<T>(
     const usage = { finishedAt: now(d), tokensIn: res.tokensIn, tokensOut: res.tokensOut, costUsd: res.costUsd };
     try {
       const parsed = parseJson<T>(res.text);
-      await log(d, p.id, { ...base, ...usage, outcome: "ok" });
+      await finishEvent(d, evId, { ...usage, outcome: "ok" });
       return parsed;
     } catch (err) {
-      await log(d, p.id, { ...base, ...usage, outcome: "error", note: (err as Error).message });
+      await finishEvent(d, evId, { ...usage, outcome: "error", note: (err as Error).message });
       return fail(d, p, `${action} by Model ${cfg.role} (${cfg.model}) failed: ${(err as Error).message}`);
     }
   }
@@ -328,7 +411,7 @@ export async function createProject(d: Deps, request: string): Promise<string> {
     )
     .bind(id, t, t, text, s.capUsd, s.previewCapUsd)
     .run();
-  await log(d, id, { actor: "user", action: "submit", startedAt: t, finishedAt: t, outcome: "ok" });
+  await log(d, id, { actor: "user", action: "submit", startedAt: t, finishedAt: t, outcome: "ok", now: "You sent your request", next: "Drafting a brief for you to approve" });
   return id;
 }
 
@@ -336,7 +419,7 @@ export async function approveIntake(d: Deps, id: string): Promise<void> {
   const p = await loadProject(d, id);
   if (p.status !== "awaiting_approval") throw new UserError("Nothing to approve right now.", 409);
   await setProject(d, id, { status: "planning" });
-  await log(d, id, { actor: "user", action: "approve", startedAt: now(d), finishedAt: now(d), outcome: "ok" });
+  await log(d, id, { actor: "user", action: "approve", startedAt: now(d), finishedAt: now(d), outcome: "ok", now: "You approved the brief", next: "Planning the steps" });
 }
 
 export async function reviseIntake(d: Deps, id: string, note: string): Promise<void> {
@@ -344,7 +427,7 @@ export async function reviseIntake(d: Deps, id: string, note: string): Promise<v
   if (p.status !== "awaiting_approval") throw new UserError("Nothing to revise right now.", 409);
   if (!note.trim()) throw new UserError("Say what to change.");
   await setProject(d, id, { status: "intake", revision_note: note.trim().slice(0, MAX_REQUEST_CHARS) });
-  await log(d, id, { actor: "user", action: "revise", startedAt: now(d), finishedAt: now(d), outcome: "ok", note: note.trim().slice(0, 500) });
+  await log(d, id, { actor: "user", action: "revise", startedAt: now(d), finishedAt: now(d), outcome: "ok", note: note.trim().slice(0, 500), now: "You asked for changes to the brief", next: "Redrafting the brief" });
 }
 
 export async function startSolve(d: Deps, id: string, confirmedChecklist: boolean): Promise<void> {
@@ -358,7 +441,7 @@ export async function startSolve(d: Deps, id: string, confirmedChecklist: boolea
   }
   await db(d).prepare("UPDATE steps SET status = 'external' WHERE project_id = ? AND bucket != 'model'").bind(id).run();
   await setProject(d, id, { status: "solving", solve_started_at: now(d) });
-  await log(d, id, { actor: "user", action: "start", startedAt: now(d), finishedAt: now(d), outcome: "ok" });
+  await log(d, id, { actor: "user", action: "start", startedAt: now(d), finishedAt: now(d), outcome: "ok", now: "You started the solve", next: "The teams start on the first steps" });
 }
 
 /** Jake clears an escalation: optionally raise the cap; the stuck step gets fresh rounds. */
@@ -378,7 +461,7 @@ export async function resume(d: Deps, id: string, capUsd?: number): Promise<void
     .prepare("UPDATE steps SET rounds = 0 WHERE project_id = ? AND status IN ('failed', 'made', 'pending') AND rounds > 0")
     .bind(id)
     .run();
-  await log(d, id, { actor: "user", action: "resume", startedAt: now(d), finishedAt: now(d), outcome: "ok", note: capUsd ? `cap $${capUsd}` : null });
+  await log(d, id, { actor: "user", action: "resume", startedAt: now(d), finishedAt: now(d), outcome: "ok", note: capUsd ? `cap $${capUsd}` : null, now: "You resumed the project", next: "Picking up where it stopped" });
 }
 
 // ---------------------------------------------------------------- the loop
@@ -421,7 +504,10 @@ async function runIntake(d: Deps, p: ProjectRow): Promise<void> {
   const a = modelConfig(d.env, "A");
   const prompt = { system: P.intake.system, prompt: P.intake.prompt(p.request, p.revision_note) };
   await ensureBudget(d, p, worstCase(d, a, prompt.system, prompt.prompt));
-  const r = await call<{ problem?: string; solution?: string; acceptance?: string[] }>(d, p, a, "intake", prompt);
+  const r = await call<{ problem?: string; solution?: string; acceptance?: string[] }>(d, p, a, "intake", prompt, {
+    now: "Reading your request and drafting the brief",
+    next: "You approve it or ask for changes",
+  });
   const acceptance = (r.acceptance ?? []).filter((c) => typeof c === "string" && c.trim()).slice(0, 10);
   if (!r.problem || !r.solution || !acceptance.length) await fail(d, p, "Intake reply was missing the problem, solution or checks.");
   await setProject(d, p.id, {
@@ -447,15 +533,43 @@ export function stripRoleLabels(text: string): string {
 }
 
 interface PlanReply {
-  steps?: { title?: string; detail?: string; check?: string; kind?: string; bucket?: string; depends_on?: number[]; est_tokens?: number }[];
+  teams?: { name?: string; purpose?: string }[];
+  steps?: { title?: string; detail?: string; check?: string; kind?: string; bucket?: string; team?: string; depends_on?: number[]; est_tokens?: number }[];
   note?: string;
+}
+
+/** Send a plan back to the planner without paying for a review. */
+async function sendPlanBack(d: Deps, p: ProjectRow, notes: string, nowLine: string): Promise<void> {
+  const rounds = p.plan_rounds + 1;
+  await setProject(d, p.id, { plan_rounds: rounds, plan_notes: notes });
+  await log(d, p.id, { actor: "system", action: "plan_verdict", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: notes, now: nowLine, next: "Replanning" });
+  if (rounds >= settings(d.env).maxRounds) await escalate(d, p, `Plan rejected ${rounds} times. Last notes: ${notes}`);
+}
+
+/** Owner actions a maker listed: [{title, detail}] or plain strings. */
+function ownerItems(v: unknown): { title: string; detail: string | null }[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .map((x) =>
+      typeof x === "string"
+        ? { title: x, detail: null }
+        : x && typeof x === "object"
+          ? { title: String((x as { title?: unknown }).title ?? ""), detail: (x as { detail?: unknown }).detail ? String((x as { detail?: unknown }).detail) : null }
+          : { title: "", detail: null },
+    )
+    .filter((x) => x.title.trim())
+    .slice(0, 20)
+    .map((x) => ({ title: x.title.trim().slice(0, 200), detail: x.detail?.slice(0, 1000) ?? null }));
 }
 
 async function runPlan(d: Deps, p: ProjectRow): Promise<void> {
   const a = modelConfig(d.env, "A");
   const prompt = { system: P.plan.system, prompt: P.plan.prompt(spec(p), p.plan_notes) };
   await ensureBudget(d, p, worstCase(d, a, prompt.system, prompt.prompt));
-  const r = await call<PlanReply>(d, p, a, "plan", prompt);
+  const r = await call<PlanReply>(d, p, a, "plan", prompt, {
+    now: "Planning the steps and choosing the teams",
+    next: "The reviewer checks the plan before any work starts",
+  });
   const raw = Array.isArray(r.steps) ? r.steps.slice(0, 20) : [];
 
   if (!raw.length) {
@@ -470,15 +584,59 @@ async function runPlan(d: Deps, p: ProjectRow): Promise<void> {
   if (reviewSteps.length) {
     const rounds = p.plan_rounds + 1;
     const notes = `Remove ${reviewSteps.map((i) => `step ${i} ("${raw[i - 1].title}")`).join(" and ")}. Never add self-review, audit, compliance-check or proofreading steps: an independent checker already checks every step against its check. Fold any count or rule into the producing step's own check instead.`;
-    await setProject(d, p.id, { plan_rounds: rounds, plan_notes: notes });
-    await log(d, p.id, { actor: "system", action: "plan_verdict", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: notes });
-    if (rounds >= settings(d.env).maxRounds) await escalate(d, p, `Plan rejected ${rounds} times. Last notes: ${notes}`);
+    void rounds;
+    await sendPlanBack(d, p, notes, "The plan was sent back automatically: it had a review step, and the reviewer already checks every step");
     return; // still "planning": the next run replans with these notes
   }
 
   const kinds: StepKind[] = ["build", "write", "research"];
   const buckets: StepBucket[] = ["model", "user", "blocker"];
-  const stmts = [db(d).prepare("DELETE FROM steps WHERE project_id = ?").bind(p.id)];
+  const bucketOf = (x: { bucket?: string }) => (buckets.includes(x.bucket as StepBucket) ? (x.bucket as StepBucket) : "model");
+  const kindOf = (x: { kind?: string }) => (kinds.includes(x.kind as StepKind) ? (x.kind as StepKind) : "write");
+
+  // Teams: only the ones needed, and at least two for any job with two or more model steps.
+  const { teams, stepTeams } = resolveTeams(Array.isArray(r.teams) ? r.teams : [], raw.map((x) => ({ bucket: bucketOf(x), team: x.team })));
+  if (needsMoreTeams(stepTeams, raw.map(bucketOf))) {
+    const modelCount = raw.filter((x) => bucketOf(x) === "model").length;
+    await sendPlanBack(
+      d,
+      p,
+      `This job has ${modelCount} steps but puts them all in one team. Group the steps into at least two teams by the kind of work (for example Research, Sales and Marketing, Finance, Technology, Writing), and use only the teams this problem needs.`,
+      "The plan was sent back automatically: a multi-step job needs at least two teams",
+    );
+    return;
+  }
+  const cast = buildCast(
+    teams,
+    raw.map((x, i) => ({ idx: i + 1, bucket: bucketOf(x), team: stepTeams[i], maker: rolesFor(d.env, kindOf(x)).maker })),
+    a,
+    () => crypto.randomUUID(),
+  );
+
+  const stmts = [
+    db(d).prepare("DELETE FROM steps WHERE project_id = ?").bind(p.id),
+    db(d).prepare("DELETE FROM teams WHERE project_id = ?").bind(p.id),
+    db(d).prepare("DELETE FROM characters WHERE project_id = ?").bind(p.id),
+    db(d).prepare("DELETE FROM owner_steps WHERE project_id = ?").bind(p.id),
+  ];
+  for (const t of teams) {
+    stmts.push(db(d).prepare("INSERT INTO teams (project_id, slug, name, purpose, ord) VALUES (?, ?, ?, ?, ?)").bind(p.id, t.slug, t.name, t.purpose, t.ord));
+  }
+  for (const c of cast) {
+    stmts.push(
+      db(d)
+        .prepare("INSERT INTO characters (id, project_id, name, role, team, provider, model, ord) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(c.id, p.id, c.name, c.role, c.team, c.provider, c.model, c.ord),
+    );
+  }
+  raw.forEach((x, i) => {
+    if (bucketOf(x) === "model") return;
+    stmts.push(
+      db(d)
+        .prepare("INSERT INTO owner_steps (id, project_id, source, step_idx, title, detail, blocker, created_at) VALUES (?, ?, 'plan', ?, ?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), p.id, i + 1, String(x.title ?? `Step ${i + 1}`).slice(0, 300), String(x.detail ?? "").slice(0, 4000), bucketOf(x) === "blocker" ? 1 : 0, now(d)),
+    );
+  });
   raw.forEach((s, i) => {
     const idx = i + 1;
     const deps = (Array.isArray(s.depends_on) ? s.depends_on : [])
@@ -487,8 +645,8 @@ async function runPlan(d: Deps, p: ProjectRow): Promise<void> {
     stmts.push(
       db(d)
         .prepare(
-          `INSERT INTO steps (id, project_id, idx, title, detail, check_text, kind, bucket, depends_json, est_tokens, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+          `INSERT INTO steps (id, project_id, idx, title, detail, check_text, kind, bucket, depends_json, est_tokens, team, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
         )
         .bind(
           crypto.randomUUID(),
@@ -501,10 +659,38 @@ async function runPlan(d: Deps, p: ProjectRow): Promise<void> {
           buckets.includes(s.bucket as StepBucket) ? s.bucket : "model",
           JSON.stringify([...new Set(deps)]),
           Math.min(Math.max(Math.round(Number(s.est_tokens) || 2000), 200), 30000),
+          stepTeams[i],
         ),
     );
   });
   await db(d).batch(stmts);
+
+  // Credit the plan to whoever leads this job, and say who does what.
+  const lead = leadOf(cast) ?? cast.find((c) => c.role === "maker") ?? null;
+  const reviewer = reviewerOf(cast);
+  if (lead) {
+    await db(d)
+      .prepare("UPDATE events SET character_id = ? WHERE id = (SELECT MAX(id) FROM events WHERE project_id = ? AND action = 'plan')")
+      .bind(lead.id, p.id)
+      .run();
+  }
+  const makers = cast.filter((c) => c.role === "maker");
+  const crew = teams
+    .map((t) => `${t.name} (${makers.filter((m) => m.team === t.slug).map((m) => m.name).join(", ")})`)
+    .join(", ");
+  await log(d, p.id, {
+    actor: "system",
+    action: "teams",
+    startedAt: now(d),
+    finishedAt: now(d),
+    outcome: "ok",
+    character: lead,
+    now:
+      teams.length > 1
+        ? `${lead?.name ?? "The lead"} split the work across ${teams.length} teams: ${crew}`
+        : `${makers[0]?.name ?? "One maker"} on ${teamLabel(teams, teams[0]?.slug ?? null)} will do this job`,
+    next: `${reviewer?.name ?? "The reviewer"} checks the plan`,
+  });
   await setProject(d, p.id, { status: "plan_review" });
 }
 
@@ -522,13 +708,31 @@ async function runPlanReview(d: Deps, p: ProjectRow): Promise<void> {
   }));
   const prompt = { system: P.planReview.system, prompt: P.planReview.prompt(spec(p), planView) };
   await ensureBudget(d, p, worstCase(d, b, prompt.system, prompt.prompt));
-  const r = await call<{ approved?: boolean; notes?: string }>(d, p, b, "plan_review", prompt, { thinking: settings(d.env).thinkingCheck });
+  const { cast } = await loadCast(d, p.id);
+  const reviewer = reviewerOf(cast) ?? null;
+  const rName = reviewer?.name ?? "The reviewer";
+  const r = await call<{ approved?: boolean; notes?: string }>(d, p, b, "plan_review", prompt, {
+    thinking: settings(d.env).thinkingCheck,
+    character: reviewer,
+    now: `${rName} is checking the plan before any work starts`,
+    next: "If it passes, you get the free preview",
+  });
   const s = settings(d.env);
 
   if (r.approved !== true) {
     const rounds = p.plan_rounds + 1;
     await setProject(d, p.id, { plan_rounds: rounds, plan_notes: r.notes ?? "Rejected without notes." });
-    await log(d, p.id, { actor: "B", action: "plan_verdict", startedAt: now(d), finishedAt: now(d), outcome: "fail", note: r.notes ?? null });
+    await log(d, p.id, {
+      actor: "B",
+      action: "plan_verdict",
+      startedAt: now(d),
+      finishedAt: now(d),
+      outcome: "fail",
+      note: r.notes ?? null,
+      character: reviewer,
+      now: `${rName} sent the plan back: ${short(r.notes ?? "no notes", 140)}`,
+      next: "Replanning",
+    });
     if (rounds >= s.maxRounds) {
       await escalate(d, { ...p, status: "planning" }, `Plan rejected ${rounds} times. Last notes: ${r.notes ?? "none"}`);
     }
@@ -536,7 +740,17 @@ async function runPlanReview(d: Deps, p: ProjectRow): Promise<void> {
     return;
   }
 
-  await log(d, p.id, { actor: "B", action: "plan_verdict", startedAt: now(d), finishedAt: now(d), outcome: "pass", note: r.notes ?? null });
+  await log(d, p.id, {
+    actor: "B",
+    action: "plan_verdict",
+    startedAt: now(d),
+    finishedAt: now(d),
+    outcome: "pass",
+    note: r.notes ?? null,
+    character: reviewer,
+    now: `${rName} approved the plan`,
+    next: "Your free preview is ready",
+  });
   const checklist: ChecklistItem[] = steps
     .filter((x) => x.bucket !== "model")
     .map((x) => ({ step: x.idx, bucket: x.bucket as "user" | "blocker", title: x.title, detail: x.detail }));
@@ -637,14 +851,15 @@ async function runSolve(d: Deps, p: ProjectRow): Promise<boolean> {
   }
 
   const batch = queue.slice(0, s.parallel);
-  await logIdle(d, p, batch, queue, modelSteps);
+  await logIdle(d, p, batch, queue, modelSteps, done);
+  const ct = await loadCast(d, p.id);
 
   // Reserve the worst case for the whole batch up front, so parallel calls can't jointly overrun.
   const prompts = await Promise.all(batch.map((a) => buildPrompt(d, p, a, steps)));
   const reserve = prompts.reduce((n, x, i) => n + worstCase(d, cfgFor(d, batch[i]), x.system, x.prompt, allowanceFor(d, batch[i])), 0);
   await ensureBudget(d, p, reserve);
 
-  const results = await Promise.allSettled(batch.map((a, i) => runAction(d, p, a, prompts[i])));
+  const results = await Promise.allSettled(batch.map((a, i) => runAction(d, p, a, prompts[i], ct, steps)));
   const halted = results.find((r) => r.status === "rejected");
   if (halted && halted.status === "rejected" && !(halted.reason instanceof Halt)) throw halted.reason;
   return true;
@@ -689,29 +904,70 @@ async function buildPrompt(_d: Deps, p: ProjectRow, a: Action, all: StepRow[]) {
   };
 }
 
-async function runAction(d: Deps, p: ProjectRow, a: Action, prompt: { system: string; prompt: string }): Promise<void> {
+async function runAction(
+  d: Deps,
+  p: ProjectRow,
+  a: Action,
+  prompt: { system: string; prompt: string },
+  ct: { teams: TeamDef[]; cast: Character[] },
+  all: StepRow[],
+): Promise<void> {
   const cfg = cfgFor(d, a);
   const s = settings(d.env);
   const step = a.step;
+  const roles = rolesFor(d.env, step.kind);
+  const maker = makerFor(ct.cast, step.team, roles.maker) ?? null;
+  const reviewer = reviewerOf(ct.cast) ?? null;
+  const mName = maker?.name ?? `Model ${roles.maker.role}`;
+  const rName = reviewer?.name ?? "The reviewer";
+  const onTeam = `${mName} on ${teamLabel(ct.teams, step.team)}`;
+  const label = `step ${step.idx} (${short(step.title, 60)})`;
+  const handoff = (e: Partial<LogEntry> & { from: string | null; to: string; handed: string; now: string }) =>
+    log(d, p.id, { stepId: step.id, actor: "system", action: "handoff", startedAt: now(d), finishedAt: now(d), outcome: "ok", ...e });
+
   if (a.type === "make") {
     if (step.rounds === 0 && step.status === "pending") await setStep(d, step.id, { started_at: now(d) });
-    const r = await call<{ artifact?: string; notes?: string; needs_human?: string | null }>(d, p, cfg, "make", prompt, {
+    const redo = step.status === "failed";
+    const r = await call<{ artifact?: string; notes?: string; needs_human?: string | null; owner_steps?: unknown }>(d, p, cfg, "make", prompt, {
       stepId: step.id,
       maxTokens: allowanceFor(d, a),
       thinking: s.thinkingMake,
+      character: maker,
+      now: `${onTeam} is ${redo ? "redoing" : "writing"} ${label}${redo ? " using the review notes" : ""}`,
+      next: `Then ${rName} reviews it`,
     });
     if (r.needs_human) {
       await setStep(d, step.id, { maker_notes: r.notes ?? null });
       await escalate(d, p, `Step ${step.idx} needs a person: ${r.needs_human}`);
     }
     if (!r.artifact || !String(r.artifact).trim()) await fail(d, p, `Step ${step.idx}: the maker returned an empty artifact.`);
-    await setStep(d, step.id, { status: "made", artifact: String(r.artifact), maker_notes: r.notes ?? null });
+    await setStep(d, step.id, {
+      status: "made",
+      artifact: String(r.artifact),
+      maker_notes: r.notes ?? null,
+      owner_steps_json: JSON.stringify(ownerItems(r.owner_steps)),
+    });
+    await handoff({
+      character: maker,
+      from: step.team,
+      to: "reviewer",
+      handed: `Step ${step.idx} draft: ${short(step.title)}`,
+      now: `${mName} handed ${label} to ${rName} for review`,
+    });
     return;
   }
+
+  const dependents = all.filter((x) => x.bucket === "model" && (JSON.parse(x.depends_json) as number[]).includes(step.idx));
+  const nextTeams = [...new Set(dependents.map((x) => x.team))];
 
   const r = await call<{ pass?: boolean; evidence?: string; notes?: string }>(d, p, cfg, "check", prompt, {
     stepId: step.id,
     thinking: s.thinkingCheck,
+    character: reviewer,
+    now: `${rName} is reviewing ${label} against its check`,
+    next: nextTeams.length
+      ? `If it passes, it goes to ${nextTeams.map((t) => teamLabel(ct.teams, t)).join(" and ")}`
+      : `If it passes, step ${step.idx} is done`,
   });
   const passed = r.pass === true;
   await db(d)
@@ -720,10 +976,47 @@ async function runAction(d: Deps, p: ProjectRow, a: Action, prompt: { system: st
     .run();
   if (passed) {
     await setStep(d, step.id, { status: "passed", evidence: r.evidence ?? null, checker_notes: r.notes ?? null, finished_at: now(d) });
+    // The person's own actions from this step become first-class owner steps.
+    const items = ownerItems(JSON.parse(step.owner_steps_json ?? "[]"));
+    await db(d).batch([
+      db(d).prepare("DELETE FROM owner_steps WHERE project_id = ? AND source = 'work' AND step_idx = ?").bind(p.id, step.idx),
+      ...items.map((it) =>
+        db(d)
+          .prepare("INSERT INTO owner_steps (id, project_id, source, step_idx, title, detail, blocker, created_at) VALUES (?, ?, 'work', ?, ?, ?, 0, ?)")
+          .bind(crypto.randomUUID(), p.id, step.idx, it.title, it.detail, now(d)),
+      ),
+    ]);
+    if (nextTeams.length) {
+      for (const t of nextTeams) {
+        await handoff({
+          character: reviewer,
+          from: "reviewer",
+          to: t ?? "final",
+          handed: `Approved step ${step.idx}: ${short(step.title)}`,
+          now: `${rName} passed ${label} and handed it to ${teamLabel(ct.teams, t)}`,
+        });
+      }
+    } else {
+      await handoff({
+        character: reviewer,
+        from: "reviewer",
+        to: "final",
+        handed: `Approved step ${step.idx}: ${short(step.title)}`,
+        now: `${rName} passed ${label}; it waits for the final sign-off`,
+      });
+    }
     return;
   }
   const rounds = step.rounds + 1;
   await setStep(d, step.id, { status: "failed", rounds, evidence: r.evidence ?? null, checker_notes: r.notes ?? "Failed without notes." });
+  await handoff({
+    character: reviewer,
+    from: "reviewer",
+    to: step.team ?? "reviewer",
+    handed: `Step ${step.idx} with review notes`,
+    now: `${rName} sent ${label} back to ${mName}: ${short(r.notes ?? "no notes", 140)}`,
+    next: rounds >= s.maxRounds ? "Out of tries, so it goes to Jake" : `${mName} redoes it`,
+  });
   if (rounds >= s.maxRounds) {
     await escalate(d, p, `Step ${step.idx} ("${step.title}") failed its check ${rounds} times. Last notes: ${r.notes ?? "none"}`);
   }
@@ -733,7 +1026,7 @@ async function runAction(d: Deps, p: ProjectRow, a: Action, prompt: { system: st
  * Record when a model's queue runs dry, and why. Logged once per dry spell (not every tick),
  * so the roll-up can show what caused idle time.
  */
-async function logIdle(d: Deps, p: ProjectRow, batch: Action[], queue: Action[], modelSteps: StepRow[]): Promise<void> {
+async function logIdle(d: Deps, p: ProjectRow, batch: Action[], queue: Action[], modelSteps: StepRow[], done: Set<number>): Promise<void> {
   for (const role of ["A", "B"] as Role[]) {
     if (batch.some((a) => a.role === role)) continue;
     const last = await db(d)
@@ -743,13 +1036,37 @@ async function logIdle(d: Deps, p: ProjectRow, batch: Action[], queue: Action[],
     if (last?.action === "queue_empty") continue;
     const other = role === "A" ? "B" : "A";
     const queuedForMe = queue.some((a) => a.role === role);
-    const blocked = modelSteps.filter((x) => x.status !== "passed").length;
+    const blockedCount = modelSteps.filter((x) => x.status !== "passed").length;
     const cause = queuedForMe
       ? "parallel limit reached; work is queued"
-      : blocked
+      : blockedCount
         ? `waiting on Model ${other} or on step dependencies`
         : "nothing left for this model";
-    await log(d, p.id, { actor: role, action: "queue_empty", startedAt: now(d), finishedAt: now(d), note: cause });
+    // What exactly this model is waiting on, from the real state of the steps.
+    const mine = (x: StepRow) => rolesFor(d.env, x.kind).maker.role === role;
+    const inReview = modelSteps.find((x) => x.status === "made" && mine(x));
+    const blocked = modelSteps.find((x) => mine(x) && (x.status === "pending" || x.status === "failed") && (JSON.parse(x.depends_json) as number[]).some((dep) => !done.has(dep)));
+    const firstDep = blocked ? (JSON.parse(blocked.depends_json) as number[]).find((dep) => !done.has(dep)) : undefined;
+    const waiting = queuedForMe
+      ? "a free slot (the parallel limit is reached)"
+      : inReview
+        ? `the review of step ${inReview.idx}`
+        : blocked && firstDep !== undefined
+          ? `step ${firstDep} to pass review before step ${blocked.idx} can start`
+          : batch.length
+            ? batch.map((a) => `step ${a.step.idx} to be ${a.type === "make" ? "written" : "reviewed"}`).join(" and ")
+            : blockedCount
+              ? `Model ${other} to finish its steps`
+              : null;
+    await log(d, p.id, {
+      actor: role,
+      action: "queue_empty",
+      startedAt: now(d),
+      finishedAt: now(d),
+      note: cause,
+      now: waiting ? `Model ${role} has no work right now` : `Model ${role} has nothing left to do`,
+      waiting,
+    });
   }
 }
 
@@ -760,8 +1077,14 @@ async function runFinalCheck(d: Deps, p: ProjectRow): Promise<void> {
   const userSteps = steps.filter((x) => x.bucket !== "model").map((x) => `Step ${x.idx}: ${x.title}`);
   const prompt = { system: P.finalCheck.system, prompt: P.finalCheck.prompt(spec(p), work, userSteps) };
   await ensureBudget(d, p, worstCase(d, b, prompt.system, prompt.prompt));
+  const { cast } = await loadCast(d, p.id);
+  const reviewer = reviewerOf(cast) ?? null;
+  const rName = reviewer?.name ?? "The reviewer";
   const r = await call<{ results?: { check?: string; pass?: boolean; evidence?: string }[]; summary?: string }>(d, p, b, "final_check", prompt, {
     thinking: settings(d.env).thinkingCheck,
+    character: reviewer,
+    now: `${rName} is doing the final sign-off against every "Done means" item`,
+    next: "Then the finished work comes to you",
   });
   const results = Array.isArray(r.results) ? r.results : [];
   const acceptance = spec(p).acceptance;
@@ -771,6 +1094,21 @@ async function runFinalCheck(d: Deps, p: ProjectRow): Promise<void> {
     await escalate(d, p, `Final check did not pass: ${list}`);
   }
   await setProject(d, p.id, { status: "done", summary: r.summary ?? "All acceptance checks passed.", finished_at: now(d) });
+  const owned = await db(d).prepare("SELECT COUNT(*) AS n FROM owner_steps WHERE project_id = ?").bind(p.id).first<{ n: number }>();
+  const n = owned?.n ?? 0;
+  await log(d, p.id, {
+    actor: "system",
+    action: "handoff",
+    startedAt: now(d),
+    finishedAt: now(d),
+    outcome: "ok",
+    character: reviewer,
+    from: "reviewer",
+    to: "owner",
+    handed: `Finished work and summary${n ? `, plus ${n} step${n === 1 ? "" : "s"} only you can do` : ""}`,
+    now: `${rName} signed off and handed the finished work to you`,
+    next: n ? `Your steps: ${n} thing${n === 1 ? "" : "s"} only you can do` : null,
+  });
   await recordOutcome(d, p.id, "done");
 }
 
@@ -831,11 +1169,23 @@ export async function projectView(d: Deps, id: string): Promise<ProjectView> {
   const steps = await loadSteps(d, id);
   const events = (await db(d).prepare("SELECT * FROM events WHERE project_id = ? ORDER BY id").bind(id).all<EventRow>()).results;
   const idxById = new Map(steps.map((x) => [x.id, x.idx]));
+  const { teams, cast } = await loadCast(d, id);
+  const nameById = new Map(cast.map((c) => [c.id, c.name]));
+  const owner = (
+    await db(d)
+      .prepare("SELECT source, step_idx, title, detail, blocker FROM owner_steps WHERE project_id = ? ORDER BY source = 'work', step_idx, created_at")
+      .bind(id)
+      .all<{ source: "plan" | "work"; step_idx: number | null; title: string; detail: string | null; blocker: number }>()
+  ).results;
 
   const stepViews: StepView[] = steps.map((x) => {
     const r = rolesFor(d.env, x.kind);
+    const maker = x.bucket === "model" ? makerFor(cast, x.team, r.maker) : undefined;
     return {
       idx: x.idx,
+      team: x.team,
+      makerName: maker?.name ?? null,
+      checkerName: x.bucket === "model" ? (reviewerOf(cast)?.name ?? null) : null,
       title: x.title,
       detail: x.detail,
       check: x.check_text,
@@ -864,6 +1214,15 @@ export async function projectView(d: Deps, id: string): Promise<ProjectView> {
     costUsd: e.cost_usd,
     outcome: e.outcome,
     note: e.note,
+    characterId: e.character_id,
+    characterName: e.character_id ? (nameById.get(e.character_id) ?? null) : null,
+    team: e.team,
+    now: e.now_line,
+    next: e.next_line,
+    waitingOn: e.waiting_on,
+    handoffFrom: e.handoff_from,
+    handoffTo: e.handoff_to,
+    handedOver: e.handed_over,
   }));
 
   return {
@@ -883,6 +1242,9 @@ export async function projectView(d: Deps, id: string): Promise<ProjectView> {
     summary: p.summary,
     escalation: p.escalation,
     resumePlan: resumePlan(d, p, steps),
+    teams: teams.map((t) => ({ slug: t.slug, name: t.name, purpose: t.purpose })),
+    characters: cast.map((c) => ({ id: c.id, name: c.name, role: c.role, team: c.team, model: c.model })),
+    ownerSteps: owner.map((o) => ({ source: o.source, stepIdx: o.step_idx, title: o.title, detail: o.detail, blocker: Boolean(o.blocker) })),
     steps: stepViews,
     events: eventViews,
     idle: idleTime(p, events, now(d)),

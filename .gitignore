@@ -11,3 +11,4 @@ public/photo-check.json
 .wrangler/
 worker/.wrangler/
 *.tsbuildinfo
+regression-results/

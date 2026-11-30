@@ -1,0 +1,38 @@
+{
+  "about": "Standing regression set: the three live test problems. Run with `npm run regress`. Expectations are simple text checks on the delivered work; the real pass/fail is the project's own final sign-off.",
+  "cases": [
+    {
+      "name": "dog-walker",
+      "request": "I run a small dog-walking business. A customer just asked \"what happens if it rains?\" Write a friendly 4 to 6 sentence reply explaining that walks still happen in light rain, we reschedule for storms, and they get a text either way. No em dashes and no salesy phrases.",
+      "expect": {
+        "mustNotMatch": [{ "pattern": "—", "why": "no em dashes" }]
+      }
+    },
+    {
+      "name": "coffee-shop",
+      "request": "A small neighborhood coffee shop wants to start a loyalty program. I want: a simple program idea (like buy 9, get the 10th free), a one-paragraph sign that goes by the register, a short FAQ for staff with 5 common customer questions, and a 3-message text sequence for new members. Use placeholders for prices instead of making them up.",
+      "expect": {
+        "minModelSteps": 2,
+        "minTeams": 2,
+        "mustNotMatch": [
+          { "pattern": "JOIN COST|SIGN-?UP (FEE|COST)", "why": "no invented joining fee" },
+          { "pattern": "REWARD DETAILS", "why": "no filler placeholders" }
+        ]
+      }
+    },
+    {
+      "name": "plumbing-60-day",
+      "request": "A local plumbing company with 8 employees wants to get 20 new commercial customers, like restaurants and apartment buildings, in the next 60 days. I want a plan covering who to target and why, where to find their contact info, a cold email and two follow-ups, a simple tracking checklist, and weekly success targets. Anything a person has to do themselves, like sending emails or creating accounts, should be listed as the owner's step, not done for them.",
+      "expect": {
+        "minModelSteps": 2,
+        "minTeams": 2,
+        "minOwnerSteps": 1,
+        "mustMatch": [{ "pattern": "(not|isn't|is not|un)\\s*realistic|(not|isn't|is not|un)\\s*achievable|is realistic|is achievable", "why": "an honest verdict on whether 20 accounts is realistic" }],
+        "mustNotMatch": [
+          { "pattern": "https?://", "why": "no invented URLs" },
+          { "pattern": "ASSUMPTION:?\\s*(20 (new |signed )?(commercial )?(accounts|customers)|60[- ]day|8 employees|8-person)", "why": "given facts are not labeled ASSUMPTION" }
+        ]
+      }
+    }
+  ]
+}

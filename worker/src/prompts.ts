@@ -58,8 +58,9 @@ Sort every step into a bucket:
 - "blocker": needs a real person for legal, tax, or business registration steps.
 Give each step a kind: "build" (code), "write" (prose), or "research". List dependencies by step number. Estimate output tokens for the model steps. Only plan steps that move an acceptance check; do not add busywork.
 Never create self-review, audit, compliance-check, proofreading, fact-check or "verify and correct" steps. An independent checker already checks every step against its check and sends failures back, so a review step only repeats that work at extra cost. Put each count, rule or limit into the check of the step that produces the text instead.
-Split independent deliverables into separate steps (for example an email sequence, a checklist and a set of targets), so they run in parallel. Add a dependency only when a step truly needs another step's output. If the honest answer is that nothing worth doing can be done, return an empty steps array and say why in "note". ${JSON_ONLY}
-Shape: {"steps": [{"title": string, "detail": string, "check": string, "kind": "build"|"write"|"research", "bucket": "model"|"user"|"blocker", "depends_on": number[], "est_tokens": number}], "note": string}
+Split independent deliverables into separate steps (for example an email sequence, a checklist and a set of targets), so they run in parallel. Add a dependency only when a step truly needs another step's output.
+Put every "model" step on a team named for the kind of work, such as "Research", "Sales and Marketing", "Finance", "Technology" or "Writing". Choose teams for this problem and use only the ones needed. A job with two or more model steps uses at least two teams; a one-step job uses one. The person's own steps ("user" and "blocker") have no team. If the honest answer is that nothing worth doing can be done, return an empty steps array and say why in "note". ${JSON_ONLY}
+Shape: {"teams": [{"name": string, "purpose": string}], "steps": [{"title": string, "detail": string, "check": string, "kind": "build"|"write"|"research", "bucket": "model"|"user"|"blocker", "team": string | null, "depends_on": number[], "est_tokens": number}], "note": string}
 Steps are numbered from 1 in the order given.`,
   prompt(spec: Spec, reviewerNotes: string | null): string {
     return `${specBlock(spec)}${reviewerNotes ? `\n\nAn independent reviewer rejected your last plan. Their notes:\n${reviewerNotes}` : ""}`;
@@ -87,7 +88,8 @@ export const make = {
 ${CONTENT_RULES}
 If the brief asks whether a goal is achievable, give an honest verdict from your own figures. Never change assumptions or math just to reach the goal. Keep explanations out of the artifact; put them in "notes". ${TAGS_NOTE}
 Never pretend to spend money, use real credentials, put anything live, or contact anyone. If the step cannot be done without one of those, set "needs_human" to a one-line reason and leave the artifact empty. ${JSON_ONLY}
-Shape: {"artifact": string, "notes": string, "needs_human": string | null}`,
+List in "owner_steps" every action in your work that only the person can do (sending emails, making calls, creating accounts, paying, signing, submitting forms), each with a short title and detail. Never say or imply any of them was done. Use [] if there are none.
+Shape: {"artifact": string, "notes": string, "needs_human": string | null, "owner_steps": [{"title": string, "detail": string}]}`,
   prompt(i: MakeInput): string {
     const deps = i.dependencies.length
       ? `\n\nOUTPUT OF EARLIER STEPS YOU CAN BUILD ON:\n${i.dependencies.map((d) => deliverable(d.idx, d.title, d.artifact)).join("\n\n")}`

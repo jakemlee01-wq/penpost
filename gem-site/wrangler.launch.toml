@@ -1,0 +1,13 @@
+name = "gem-co-launch"
+main = "worker/entry-launch.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+
+[vars]
+SITE = "launch"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gem-co"
+database_id = "493113a1-0be7-4d5b-b96a-7d9edc6d5df3"

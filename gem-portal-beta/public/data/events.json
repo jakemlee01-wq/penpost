@@ -1,0 +1,206 @@
+[
+  {
+    "id": "e1",
+    "type": "event_type.member_meetup",
+    "title": "Every Season Mixer",
+    "starts_in_days": 7,
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "venue": {
+      "name": "Birchwood Loft",
+      "area": "North Loop, Minneapolis"
+    },
+    "capacity": 90,
+    "ticket_price": 0,
+    "sponsor": {
+      "company": "c03",
+      "fee": 1500
+    },
+    "image": "img/scene-9361.jpg",
+    "summary": "Meet members from every season over drinks and small plates.",
+    "agenda": [
+      {
+        "time": "18:00",
+        "item": "Arrive and meet"
+      },
+      {
+        "time": "18:45",
+        "item": "Welcome from Greta"
+      },
+      {
+        "time": "19:00",
+        "item": "Season tables"
+      }
+    ]
+  },
+  {
+    "id": "e2",
+    "type": "event_type.workshop",
+    "title": "Re-entry Resume Clinic",
+    "starts_in_days": 37,
+    "start_time": "09:30",
+    "end_time": "11:30",
+    "venue": {
+      "name": "The Linden Room",
+      "area": "Northeast Minneapolis"
+    },
+    "capacity": 40,
+    "ticket_price": 25,
+    "sponsor": {
+      "company": "c04",
+      "fee": 1000
+    },
+    "image": "img/scene-9360.jpg",
+    "summary": "Turn a career break into a clear, confident resume.",
+    "agenda": [
+      {
+        "time": "09:30",
+        "item": "How to name the gap"
+      },
+      {
+        "time": "10:15",
+        "item": "One-on-one resume review"
+      },
+      {
+        "time": "11:15",
+        "item": "Next steps"
+      }
+    ]
+  },
+  {
+    "id": "e3",
+    "type": "event_type.career_fair",
+    "title": "Flexible Work Career Fair",
+    "starts_in_days": 49,
+    "start_time": "16:00",
+    "end_time": "19:00",
+    "venue": {
+      "name": "Mill Quarter Event Center",
+      "area": "Downtown Minneapolis"
+    },
+    "capacity": 250,
+    "ticket_price": 0,
+    "sponsor": {
+      "company": "c01",
+      "fee": 4000
+    },
+    "image": "img/scene-9361.jpg",
+    "summary": "Meet employers hiring for part-time, hybrid and returnship roles.",
+    "agenda": [
+      {
+        "time": "16:00",
+        "item": "Doors open"
+      },
+      {
+        "time": "16:30",
+        "item": "Employer tables"
+      },
+      {
+        "time": "18:00",
+        "item": "Panel: asking for flexibility"
+      }
+    ]
+  },
+  {
+    "id": "e4",
+    "type": "event_type.member_meetup",
+    "title": "Launch and Legacy Mentoring Coffee",
+    "starts_in_days": 58,
+    "start_time": "09:00",
+    "end_time": "10:30",
+    "venue": {
+      "name": "Hearth and Grain Café",
+      "area": "Edina"
+    },
+    "capacity": 30,
+    "ticket_price": 15,
+    "sponsor": {
+      "company": "c09",
+      "fee": 1500
+    },
+    "image": "img/scene-9362.jpg",
+    "summary": "Women early in their careers meet women who have been there.",
+    "agenda": [
+      {
+        "time": "09:00",
+        "item": "Coffee and pastries"
+      },
+      {
+        "time": "09:20",
+        "item": "Paired conversations"
+      },
+      {
+        "time": "10:15",
+        "item": "Wrap up"
+      }
+    ]
+  },
+  {
+    "id": "e5",
+    "type": "event_type.workshop",
+    "title": "Negotiating Your Offer",
+    "starts_in_days": 61,
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "venue": {
+      "name": "Commonplace Hall",
+      "area": "Lowertown, St. Paul"
+    },
+    "capacity": 40,
+    "ticket_price": 25,
+    "sponsor": {
+      "company": "c11",
+      "fee": 1000
+    },
+    "image": "img/scene-9360.jpg",
+    "summary": "Practice asking for pay, hours and flexibility.",
+    "agenda": [
+      {
+        "time": "18:00",
+        "item": "What to ask for"
+      },
+      {
+        "time": "18:45",
+        "item": "Practice in pairs"
+      },
+      {
+        "time": "19:30",
+        "item": "Q and A"
+      }
+    ]
+  },
+  {
+    "id": "e6",
+    "type": "event_type.career_fair",
+    "title": "Return to Work Career Fair",
+    "starts_in_days": 79,
+    "start_time": "10:00",
+    "end_time": "13:00",
+    "venue": {
+      "name": "Eastgate Commons",
+      "area": "Roseville"
+    },
+    "capacity": 200,
+    "ticket_price": 0,
+    "sponsor": {
+      "company": "c07",
+      "fee": 4000
+    },
+    "image": "img/scene-9361.jpg",
+    "summary": "Employers with returnships and re-entry roles, all in one room.",
+    "agenda": [
+      {
+        "time": "10:00",
+        "item": "Doors open"
+      },
+      {
+        "time": "10:30",
+        "item": "Employer tables"
+      },
+      {
+        "time": "12:00",
+        "item": "Returnship panel"
+      }
+    ]
+  }
+]

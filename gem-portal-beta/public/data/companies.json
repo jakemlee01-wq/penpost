@@ -1,0 +1,246 @@
+[
+  {
+    "id": "c01",
+    "name": "Larkfield Family Health",
+    "monogram": "LF",
+    "color": "#6F7F62",
+    "industry": "industry.healthcare",
+    "employees": 850,
+    "location": "location.edina",
+    "culture": [
+      "Clinics run on small teams that cover for each other.",
+      "Managers are trained to build schedules around school and care hours.",
+      "We promote from within and pay for certifications."
+    ],
+    "flexibility": [
+      "flexibility.part_time_schedules",
+      "flexibility.hybrid_for_office_roles",
+      "flexibility.returnships",
+      "flexibility.job_sharing"
+    ],
+    "contacts": [
+      {
+        "id": "p_c01_1",
+        "name": "Dana Whitlock",
+        "title": "Talent Acquisition Lead",
+        "photo": "img/face-9381.jpg",
+        "email": "dana.whitlock@larkfield.example",
+        "role": "employer_admin"
+      },
+      {
+        "id": "p_c01_2",
+        "name": "Tomas Reyes",
+        "title": "Clinic Operations Manager",
+        "photo": null,
+        "email": "tomas.reyes@larkfield.example",
+        "role": "employer"
+      }
+    ]
+  },
+  {
+    "id": "c02",
+    "name": "Riverlight Community Fund",
+    "monogram": "RC",
+    "color": "#5B7083",
+    "industry": "industry.nonprofit",
+    "employees": 45,
+    "location": "location.minneapolis",
+    "culture": [
+      "Grantmaking for neighborhood groups across Hennepin County."
+    ],
+    "flexibility": [
+      "flexibility.remote",
+      "flexibility.flexible_hours"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c03",
+    "name": "Fernwood Credit Cooperative",
+    "monogram": "FC",
+    "color": "#5E6B47",
+    "industry": "industry.finance",
+    "employees": 320,
+    "location": "location.st_paul",
+    "culture": [
+      "Member-owned since 1958."
+    ],
+    "flexibility": [
+      "flexibility.hybrid_for_office_roles",
+      "flexibility.compressed_weeks"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c04",
+    "name": "Kestrel Ridge Accounting",
+    "monogram": "KR",
+    "color": "#545F69",
+    "industry": "industry.finance",
+    "employees": 60,
+    "location": "location.bloomington",
+    "culture": [
+      "Tax and advisory for family businesses."
+    ],
+    "flexibility": [
+      "flexibility.seasonal_contracts",
+      "flexibility.remote"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c05",
+    "name": "Copperleaf Home Goods",
+    "monogram": "CH",
+    "color": "#A0674B",
+    "industry": "industry.retail",
+    "employees": 2400,
+    "location": "location.roseville",
+    "culture": [
+      "Twelve stores across the metro."
+    ],
+    "flexibility": [
+      "flexibility.flexible_hours",
+      "flexibility.part_time_schedules"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c06",
+    "name": "Halvard Precision Works",
+    "monogram": "HP",
+    "color": "#4E5A66",
+    "industry": "industry.manufacturing",
+    "employees": 410,
+    "location": "location.maple_grove",
+    "culture": [
+      "Machined parts for medical devices."
+    ],
+    "flexibility": [
+      "flexibility.hybrid_for_office_roles",
+      "flexibility.four_day_weeks"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c07",
+    "name": "Brightlake Software",
+    "monogram": "BL",
+    "color": "#74566A",
+    "industry": "industry.tech",
+    "employees": 160,
+    "location": "location.minneapolis",
+    "culture": [
+      "Scheduling software for clinics and schools."
+    ],
+    "flexibility": [
+      "flexibility.remote",
+      "flexibility.returnships",
+      "flexibility.part_time_schedules"
+    ],
+    "contacts": [
+      {
+        "id": "p_c07_1",
+        "name": "Mei Takahashi",
+        "title": "VP of People",
+        "photo": "img/face-9382.jpg",
+        "email": "mei.takahashi@brightlake.example",
+        "role": "employer"
+      }
+    ]
+  },
+  {
+    "id": "c08",
+    "name": "Tamarack Learning Collaborative",
+    "monogram": "TL",
+    "color": "#9C7C3E",
+    "industry": "industry.education",
+    "employees": 75,
+    "location": "location.st_paul",
+    "culture": [
+      "After-school and adult learning programs."
+    ],
+    "flexibility": [
+      "flexibility.part_time_schedules",
+      "flexibility.remote"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c09",
+    "name": "Wildrye Bakehouse",
+    "monogram": "WB",
+    "color": "#8B5B55",
+    "industry": "industry.food",
+    "employees": 55,
+    "location": "location.minneapolis",
+    "culture": [
+      "Two bakeries and a wholesale kitchen."
+    ],
+    "flexibility": [
+      "flexibility.early_and_late_shifts",
+      "flexibility.part_time_schedules"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c10",
+    "name": "Meridel Senior Living",
+    "monogram": "MS",
+    "color": "#4F6E6A",
+    "industry": "industry.healthcare",
+    "employees": 520,
+    "location": "location.woodbury",
+    "culture": [
+      "Four senior communities in the east metro."
+    ],
+    "flexibility": [
+      "flexibility.part_time_schedules",
+      "flexibility.self_scheduling"
+    ],
+    "contacts": [
+      {
+        "id": "p_c10_1",
+        "name": "Claire Donnelly",
+        "title": "HR Director",
+        "photo": "img/face-9378.jpg",
+        "email": "claire.donnelly@meridel.example",
+        "role": "employer"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "name": "Prairie Ember Foods",
+    "monogram": "PE",
+    "color": "#94603F",
+    "industry": "industry.food",
+    "employees": 900,
+    "location": "location.eagan",
+    "culture": [
+      "Frozen meals made in Minnesota."
+    ],
+    "flexibility": [
+      "flexibility.fractional_roles",
+      "flexibility.hybrid_for_office_roles"
+    ],
+    "contacts": []
+  },
+  {
+    "id": "c12",
+    "name": "Ninebark Literacy Project",
+    "monogram": "NL",
+    "color": "#6B6A45",
+    "industry": "industry.nonprofit",
+    "employees": 22,
+    "location": "location.st_paul",
+    "culture": [
+      "Adult literacy tutoring in St. Paul."
+    ],
+    "flexibility": [
+      "flexibility.hybrid_for_office_roles",
+      "flexibility.flexible_hours"
+    ],
+    "contacts": []
+  }
+]

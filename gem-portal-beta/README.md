@@ -4,7 +4,7 @@ Deploys the static site from `gem-co-portal-beta.zip` as the Worker `gem-co-port
 https://gem-co-portal-beta.jakemlee01.workers.dev
 
 - `/` is Version B (full site plus member portal); `/launch/` is Version A.
-- The site files themselves are **not** in this folder. They live in the zip's `public/` folder and are never changed here.
+- `public/` is an exact copy of the zip's `public/` folder (the site files, all invented sample data). Edit the site there.
 
 ## Why a wrapper
 
@@ -16,21 +16,21 @@ The zip's own `wrangler.jsonc` uses Workers static assets. Its upload step fails
 
 ## Redeploy
 
-From this folder, with the zip unzipped somewhere:
+From this folder:
 
 ```bash
-node bundle.mjs /path/to/gem-co-portal-beta/public
+node bundle.mjs ./public
 npx wrangler@4 deploy
 ```
 
 The script must stay under 3 MB gzipped (Workers Free plan); it is about 1.3 MB now.
 
-On your own computer you can instead deploy the zip directly: `cd gem-co-portal-beta && npx wrangler@4 deploy`. That uses static assets and the zip's own `_headers` file. Either way the Worker name is `gem-co-portal-beta`; `gem-co-launch` and `gem-co-vision` are separate and are not touched.
+On your own computer you can instead deploy the original zip directly: `cd gem-co-portal-beta && npx wrangler@4 deploy`. That uses static assets and the zip's own `_headers` file. Either way the Worker name is `gem-co-portal-beta`; `gem-co-launch` and `gem-co-vision` are separate and are not touched.
 
 ## Check locally
 
 ```bash
-node bundle.mjs /path/to/gem-co-portal-beta/public
+node bundle.mjs ./public
 npx wrangler@4 dev --port 8831
 curl -sI localhost:8831/ | grep -i robots
 ```

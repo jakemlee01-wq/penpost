@@ -1,0 +1,1630 @@
+[
+  {
+    "id": "m01",
+    "name": "Amara Okoye",
+    "initials": "AO",
+    "email": "amara.okoye@example.com",
+    "photo": "img/face-9373.jpg",
+    "headline": "Staff accountant, two years in",
+    "bio": "I closed my first year-end last spring and want to grow into a senior role. I am looking for a mentor who has made that jump.",
+    "location": "location.mpls_longfellow",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.reconciliations",
+      "skill.excel",
+      "skill.netsuite"
+    ],
+    "industries": [
+      "industry.finance"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.being_mentored",
+      "open_to.coaching",
+      "open_to.full_time"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.new_job"
+      ]
+    },
+    "joined_days_ago": 58,
+    "account_status": "active"
+  },
+  {
+    "id": "m02",
+    "name": "Nia Robinson",
+    "initials": "NR",
+    "email": "nia.robinson@example.com",
+    "photo": "img/face-9387.jpg",
+    "headline": "Marketing coordinator at a food startup",
+    "bio": "I run social and email for a small snack brand. I want to learn how to grow a brand without burning out.",
+    "location": "location.stp_frogtown",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.social_media",
+      "skill.copywriting",
+      "skill.canva"
+    ],
+    "industries": [
+      "industry.food",
+      "industry.retail"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.being_mentored",
+      "open_to.full_time",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 55,
+    "account_status": "active"
+  },
+  {
+    "id": "m03",
+    "name": "Sofia Delgado",
+    "initials": "SD",
+    "email": "sofia.delgado@example.com",
+    "photo": null,
+    "headline": "New graduate nurse, med-surg",
+    "bio": "I started on a med-surg floor in August. I would love to talk with nurses a few years ahead of me.",
+    "location": "location.bloomington",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.patient_care",
+      "skill.epic_ehr"
+    ],
+    "industries": [
+      "industry.healthcare"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.being_mentored",
+      "open_to.coaching"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.new_job"
+      ]
+    },
+    "joined_days_ago": 50,
+    "account_status": "active"
+  },
+  {
+    "id": "m04",
+    "name": "Hannah Lindgren",
+    "initials": "HL",
+    "email": "hannah.lindgren@example.com",
+    "photo": null,
+    "headline": "Junior UX designer",
+    "bio": "I design onboarding flows for a software team. I am building a portfolio and looking for contract projects.",
+    "location": "location.mpls_northeast",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.figma",
+      "skill.user_research"
+    ],
+    "industries": [
+      "industry.tech"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.contract",
+      "open_to.being_mentored"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 42,
+    "account_status": "active"
+  },
+  {
+    "id": "m05",
+    "name": "Priya Raman",
+    "initials": "PR",
+    "email": "priya.raman@example.com",
+    "photo": null,
+    "headline": "Data analyst in my first role",
+    "bio": "I build sales dashboards for a retail team. I want to use my data skills for a nonprofit too.",
+    "location": "location.eagan",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.sql",
+      "skill.tableau"
+    ],
+    "industries": [
+      "industry.retail",
+      "industry.tech"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.being_mentored",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 30,
+    "account_status": "active"
+  },
+  {
+    "id": "m06",
+    "name": "Kayla Thompson",
+    "initials": "KT",
+    "email": "kayla.thompson@example.com",
+    "photo": null,
+    "headline": "Teaching assistant working toward my license",
+    "bio": "I support a second-grade classroom while I finish my license. I need a plan that works around my son’s schedule.",
+    "location": "location.roseville",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.classroom_support",
+      "skill.curriculum_design"
+    ],
+    "industries": [
+      "industry.education"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.part_time"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.20_30"
+      ],
+      "hours_per_week": 24,
+      "transitions": []
+    },
+    "joined_days_ago": 15,
+    "account_status": "active"
+  },
+  {
+    "id": "m07",
+    "name": "Mai Vang",
+    "initials": "MV",
+    "email": "mai.vang@example.com",
+    "photo": null,
+    "headline": "Program assistant at a literacy nonprofit",
+    "bio": "I keep our grant reports and tutoring events on track. I want to move into program management.",
+    "location": "location.stp_payne_phalen",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.grant_tracking",
+      "skill.event_planning"
+    ],
+    "industries": [
+      "industry.nonprofit"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.being_mentored",
+      "open_to.volunteering",
+      "open_to.full_time"
+    ],
+    "experience": "experience.early",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 2,
+    "account_status": "active"
+  },
+  {
+    "id": "m08",
+    "name": "Gabriela Torres",
+    "initials": "GT",
+    "email": "gabriela.torres@example.com",
+    "photo": "img/face-9372.jpg",
+    "headline": "Senior accountant, ready to manage",
+    "bio": "I train every new hire on our team and want the title that goes with it. Coaching would help me make the case.",
+    "location": "location.mpls_kingfield",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.month_end_close",
+      "skill.audit_prep",
+      "skill.staff_training"
+    ],
+    "industries": [
+      "industry.finance"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.full_time",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.partner"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.promotion"
+      ]
+    },
+    "joined_days_ago": 58,
+    "account_status": "active"
+  },
+  {
+    "id": "m09",
+    "name": "Jessica Holm",
+    "initials": "JH",
+    "email": "jessica.holm@example.com",
+    "photo": null,
+    "headline": "Product manager, new to leading a team",
+    "bio": "I just took over a team of five. I want help with hard conversations and delegating.",
+    "location": "location.edina",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.roadmaps",
+      "skill.stakeholder_management"
+    ],
+    "industries": [
+      "industry.tech"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.being_mentored"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.promotion"
+      ]
+    },
+    "joined_days_ago": 52,
+    "account_status": "active"
+  },
+  {
+    "id": "m10",
+    "name": "Aisha Farah",
+    "initials": "AF",
+    "email": "aisha.farah@example.com",
+    "photo": null,
+    "headline": "HR generalist at a manufacturer",
+    "bio": "I handle hiring and benefits for two plants. I am working toward an HR manager role.",
+    "location": "location.maple_grove",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.recruiting",
+      "skill.benefits"
+    ],
+    "industries": [
+      "industry.manufacturing"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.full_time"
+    ],
+    "experience": "experience.developing",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.caregiver"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.caregiving"
+      ]
+    },
+    "joined_days_ago": 45,
+    "account_status": "active"
+  },
+  {
+    "id": "m11",
+    "name": "Lauren Becker",
+    "initials": "LB",
+    "email": "lauren.becker@example.com",
+    "photo": null,
+    "headline": "Charge nurse moving into leadership",
+    "bio": "I lead night shift on a cardiac unit. I want to grow into a nurse manager role without losing my family time.",
+    "location": "location.woodbury",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.scheduling",
+      "skill.staff_training"
+    ],
+    "industries": [
+      "industry.healthcare"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.promotion"
+      ]
+    },
+    "joined_days_ago": 37,
+    "account_status": "active"
+  },
+  {
+    "id": "m12",
+    "name": "Rachel Kim",
+    "initials": "RK",
+    "email": "rachel.kim@example.com",
+    "photo": null,
+    "headline": "Financial analyst, FP&A",
+    "bio": "I build the monthly forecast for a retail chain. I want a sponsor who can help me get seen.",
+    "location": "location.mpls_downtown",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.forecasting",
+      "skill.power_bi"
+    ],
+    "industries": [
+      "industry.finance",
+      "industry.retail"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.full_time",
+      "open_to.being_mentored"
+    ],
+    "experience": "experience.developing",
+    "private": {
+      "roles": [
+        "role.professional"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 31,
+    "account_status": "active"
+  },
+  {
+    "id": "m13",
+    "name": "Tanya Nguyen",
+    "initials": "TN",
+    "email": "tanya.nguyen@example.com",
+    "photo": null,
+    "headline": "Store manager, six years in retail",
+    "bio": "I run a store with 40 people on staff. I am ready for a district role with steadier hours.",
+    "location": "location.roseville",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.operations",
+      "skill.recruiting"
+    ],
+    "industries": [
+      "industry.retail"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.full_time"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.promotion"
+      ]
+    },
+    "joined_days_ago": 24,
+    "account_status": "active"
+  },
+  {
+    "id": "m14",
+    "name": "Emily Carlson",
+    "initials": "EC",
+    "email": "emily.carlson@example.com",
+    "photo": null,
+    "headline": "Development manager at a nonprofit",
+    "bio": "I raise money for a youth arts program. I like helping newer fundraisers find their footing.",
+    "location": "location.stp_highland_park",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.grant_writing",
+      "skill.donor_relations"
+    ],
+    "industries": [
+      "industry.nonprofit"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 17,
+    "account_status": "active"
+  },
+  {
+    "id": "m15",
+    "name": "Brianna Moore",
+    "initials": "BM",
+    "email": "brianna.moore@example.com",
+    "photo": null,
+    "headline": "Software engineer aiming for tech lead",
+    "bio": "I write backend code for a health tech company. I want to lead projects, not just ship them.",
+    "location": "location.mpls_uptown",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.python",
+      "skill.code_review"
+    ],
+    "industries": [
+      "industry.tech"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.contract"
+    ],
+    "experience": "experience.developing",
+    "private": {
+      "roles": [
+        "role.professional"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 9,
+    "account_status": "active"
+  },
+  {
+    "id": "m16",
+    "name": "Leah Johansson",
+    "initials": "LJ",
+    "email": "leah.johansson@example.com",
+    "photo": null,
+    "headline": "Middle school science teacher",
+    "bio": "I teach seventh-grade science. I want summer and part-time work that uses my curriculum skills.",
+    "location": "location.eagan",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.curriculum_design",
+      "skill.stem"
+    ],
+    "industries": [
+      "industry.education"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.part_time",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 1,
+    "account_status": "active"
+  },
+  {
+    "id": "m17",
+    "name": "Danielle Mbatha",
+    "initials": "DM",
+    "email": "danielle.mbatha@example.com",
+    "photo": "img/face-9380.jpg",
+    "headline": "Controller returning after a caregiving break",
+    "bio": "I spent eight years in finance leadership before stepping back to care for my dad. Now I want part-time controller work that fits around school pickup.",
+    "location": "location.mpls_seward",
+    "seasons": [
+      "season.shift",
+      "season.lead"
+    ],
+    "skills": [
+      "skill.month_end_close",
+      "skill.audit",
+      "skill.budgeting",
+      "skill.netsuite"
+    ],
+    "industries": [],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.part_time",
+      "open_to.contract",
+      "open_to.coaching",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent",
+        "role.caregiver"
+      ],
+      "availability": [
+        "availability.20_30",
+        "availability.returning"
+      ],
+      "hours_per_week": 22,
+      "transitions": [
+        "transition.caregiving",
+        "transition.returning_to_work"
+      ]
+    },
+    "joined_days_ago": 21,
+    "account_status": "active"
+  },
+  {
+    "id": "m18",
+    "name": "Colleen Murphy",
+    "initials": "CM",
+    "email": "colleen.murphy@example.com",
+    "photo": "img/face-9385.jpg",
+    "headline": "Project manager rebuilding after a move",
+    "bio": "We moved here from Denver for my partner’s job. I am rebuilding my network and looking for my next PM role.",
+    "location": "location.woodbury",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.project_planning",
+      "skill.vendor_management"
+    ],
+    "industries": [
+      "industry.manufacturing"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.full_time",
+      "open_to.coaching"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.partner"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.relocation"
+      ]
+    },
+    "joined_days_ago": 56,
+    "account_status": "active"
+  },
+  {
+    "id": "m19",
+    "name": "Fatima Ali",
+    "initials": "FA",
+    "email": "fatima.ali@example.com",
+    "photo": null,
+    "headline": "Pharmacist exploring health tech",
+    "bio": "I have worked retail pharmacy for ten years. I want to move into clinical content for software teams.",
+    "location": "location.maple_grove",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.clinical_review",
+      "skill.staff_training"
+    ],
+    "industries": [
+      "industry.healthcare",
+      "industry.tech"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.contract"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.career_change"
+      ]
+    },
+    "joined_days_ago": 49,
+    "account_status": "active"
+  },
+  {
+    "id": "m20",
+    "name": "Karen Sorensen",
+    "initials": "KS",
+    "email": "karen.sorensen@example.com",
+    "photo": null,
+    "headline": "Former teacher, now in instructional design",
+    "bio": "I left the classroom after fifteen years. I build online courses and want steady part-time work.",
+    "location": "location.stillwater",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.instructional_design",
+      "skill.articulate"
+    ],
+    "industries": [
+      "industry.education"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.part_time",
+      "open_to.contract"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.20_30"
+      ],
+      "hours_per_week": 20,
+      "transitions": [
+        "transition.career_change"
+      ]
+    },
+    "joined_days_ago": 43,
+    "account_status": "active"
+  },
+  {
+    "id": "m21",
+    "name": "Jennifer Ruiz",
+    "initials": "JR",
+    "email": "jennifer.ruiz@example.com",
+    "photo": null,
+    "headline": "Paralegal back after three years home",
+    "bio": "I stayed home with my kids for three years. I am easing back in and want a team that values that experience.",
+    "location": "location.bloomington",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.contracts",
+      "skill.legal_research"
+    ],
+    "industries": [
+      "industry.legal"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.part_time",
+      "open_to.being_mentored"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.returning"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.returning_to_work"
+      ]
+    },
+    "joined_days_ago": 34,
+    "account_status": "active"
+  },
+  {
+    "id": "m22",
+    "name": "Michelle Park",
+    "initials": "MP",
+    "email": "michelle.park@example.com",
+    "photo": null,
+    "headline": "Marketing director taking a reset",
+    "bio": "I led marketing for a national retailer until I burned out. Now I take contract projects while I figure out what is next.",
+    "location": "location.edina",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.brand_strategy",
+      "skill.team_leadership"
+    ],
+    "industries": [
+      "industry.retail"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.contract",
+      "open_to.coaching"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.caregiver"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.career_change",
+        "transition.caregiving"
+      ]
+    },
+    "joined_days_ago": 29,
+    "account_status": "active"
+  },
+  {
+    "id": "m23",
+    "name": "Abby Larson",
+    "initials": "AL",
+    "email": "abby.larson@example.com",
+    "photo": null,
+    "headline": "Bookkeeper for small businesses",
+    "bio": "I keep the books for six local businesses. I have room for one or two more clients.",
+    "location": "location.roseville",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.quickbooks",
+      "skill.payroll"
+    ],
+    "industries": [
+      "industry.finance"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.contract",
+      "open_to.part_time"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.10_20"
+      ],
+      "hours_per_week": 15,
+      "transitions": []
+    },
+    "joined_days_ago": 23,
+    "account_status": "active"
+  },
+  {
+    "id": "m24",
+    "name": "Yolanda Jackson",
+    "initials": "YJ",
+    "email": "yolanda.jackson@example.com",
+    "photo": null,
+    "headline": "Operations lead caring for my mom",
+    "bio": "I ran operations for a catering company for nine years. I need fewer hours while my mom is in treatment.",
+    "location": "location.stp_midway",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.operations",
+      "skill.scheduling"
+    ],
+    "industries": [
+      "industry.food"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.part_time",
+      "open_to.being_mentored"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.caregiver"
+      ],
+      "availability": [
+        "availability.20_30"
+      ],
+      "hours_per_week": 25,
+      "transitions": [
+        "transition.caregiving"
+      ]
+    },
+    "joined_days_ago": 13,
+    "account_status": "active"
+  },
+  {
+    "id": "m25",
+    "name": "Megan O’Brien",
+    "initials": "MO",
+    "email": "megan.o_brien@example.com",
+    "photo": null,
+    "headline": "RN moving into case management",
+    "bio": "Twelve years at the bedside taught me a lot. I want a role with regular hours and more time with patients’ families.",
+    "location": "location.eagan",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.care_coordination"
+    ],
+    "industries": [
+      "industry.healthcare"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.full_time",
+      "open_to.coaching"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.career_change"
+      ]
+    },
+    "joined_days_ago": 2,
+    "account_status": "active"
+  },
+  {
+    "id": "m26",
+    "name": "Sara Haddad",
+    "initials": "SH",
+    "email": "sara.haddad@example.com",
+    "photo": null,
+    "headline": "Freelance grant writer",
+    "bio": "I went freelance when my twins arrived. I write grants for small nonprofits and love a tight deadline.",
+    "location": "location.mpls_northeast",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.grant_writing",
+      "skill.grant_tracking"
+    ],
+    "industries": [
+      "industry.nonprofit"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.contract",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.experienced",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.10_20"
+      ],
+      "hours_per_week": 12,
+      "transitions": [
+        "transition.new_baby"
+      ]
+    },
+    "joined_days_ago": 1,
+    "account_status": "active"
+  },
+  {
+    "id": "m27",
+    "name": "Elena Marquez",
+    "initials": "EM",
+    "email": "elena.marquez@example.com",
+    "photo": "img/face-9371.jpg",
+    "headline": "VP of operations, healthcare",
+    "bio": "I run operations for a network of clinics. I am ready for my first nonprofit board seat.",
+    "location": "location.edina",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.operations",
+      "skill.pl_management",
+      "skill.board_reporting"
+    ],
+    "industries": [
+      "industry.healthcare"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.leader",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 57,
+    "account_status": "active"
+  },
+  {
+    "id": "m28",
+    "name": "Monique Harris",
+    "initials": "MH",
+    "email": "monique.harris@example.com",
+    "photo": "img/face-9367.jpg",
+    "headline": "Executive director of a youth nonprofit",
+    "bio": "I have led our organization for nine years. I mentor new executive directors and want a peer circle of my own.",
+    "location": "location.stp_summit_university",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.fundraising",
+      "skill.strategy",
+      "skill.board_relations"
+    ],
+    "industries": [
+      "industry.nonprofit"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.volunteering",
+      "open_to.coaching"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.parent",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 51,
+    "account_status": "active"
+  },
+  {
+    "id": "m29",
+    "name": "Susan Erickson",
+    "initials": "SE",
+    "email": "susan.erickson@example.com",
+    "photo": null,
+    "headline": "CFO at a regional food manufacturer",
+    "bio": "I have been a CFO for six years. I want to give my finance skills to a nonprofit board.",
+    "location": "location.woodbury",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.treasury",
+      "skill.audit"
+    ],
+    "industries": [
+      "industry.food",
+      "industry.manufacturing"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.volunteering",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.partner"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 44,
+    "account_status": "active"
+  },
+  {
+    "id": "m30",
+    "name": "Linh Tran",
+    "initials": "LT",
+    "email": "linh.tran@example.com",
+    "photo": null,
+    "headline": "Director of engineering",
+    "bio": "I lead three engineering teams. I mentor women moving from senior engineer to manager.",
+    "location": "location.mpls_north_loop",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.recruiting",
+      "skill.strategy"
+    ],
+    "industries": [
+      "industry.tech"
+    ],
+    "arrangement": "arrangement.remote",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.coaching"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 36,
+    "account_status": "active"
+  },
+  {
+    "id": "m31",
+    "name": "Patricia Olson",
+    "initials": "PO",
+    "email": "patricia.olson@example.com",
+    "photo": null,
+    "headline": "Elementary school principal",
+    "bio": "I lead a school of 600 students. I want to help new principals through their first year.",
+    "location": "location.bloomington",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.staff_training",
+      "skill.budgeting"
+    ],
+    "industries": [
+      "industry.education"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 28,
+    "account_status": "active"
+  },
+  {
+    "id": "m32",
+    "name": "Deborah Klein",
+    "initials": "DK",
+    "email": "deborah.klein@example.com",
+    "photo": null,
+    "headline": "Managing partner at a small accounting firm",
+    "bio": "I have run our firm for twelve years and am planning my next chapter. I want to mentor and serve on a board.",
+    "location": "location.edina",
+    "seasons": [
+      "season.lead",
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.tax",
+      "skill.firm_management"
+    ],
+    "industries": [
+      "industry.finance"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.partner"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.retirement"
+      ]
+    },
+    "joined_days_ago": 19,
+    "account_status": "active"
+  },
+  {
+    "id": "m33",
+    "name": "Angela Brooks",
+    "initials": "AB",
+    "email": "angela.brooks@example.com",
+    "photo": null,
+    "headline": "Regional director, retail",
+    "bio": "I oversee fourteen stores. I want executive coaching as I step toward a VP role.",
+    "location": "location.eagan",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.multi_site_ops",
+      "skill.team_leadership"
+    ],
+    "industries": [
+      "industry.retail"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.coaching",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.parent"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": []
+    },
+    "joined_days_ago": 10,
+    "account_status": "active"
+  },
+  {
+    "id": "m34",
+    "name": "Nadia Hussein",
+    "initials": "NH",
+    "email": "nadia.hussein@example.com",
+    "photo": null,
+    "headline": "Director of nursing",
+    "bio": "I lead nursing for a senior care campus. I would like a board role with a health nonprofit.",
+    "location": "location.roseville",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.clinical_leadership",
+      "skill.quality"
+    ],
+    "industries": [
+      "industry.healthcare"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.volunteering",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.leader",
+        "role.caregiver"
+      ],
+      "availability": [
+        "availability.full_time"
+      ],
+      "hours_per_week": 40,
+      "transitions": [
+        "transition.caregiving"
+      ]
+    },
+    "joined_days_ago": 1,
+    "account_status": "active"
+  },
+  {
+    "id": "m35",
+    "name": "Margaret Lund",
+    "initials": "ML",
+    "email": "margaret.lund@example.com",
+    "photo": "img/face-9368.jpg",
+    "headline": "Retired audit partner, open to boards",
+    "bio": "I retired after thirty years in public accounting. I want board work and the occasional finance project.",
+    "location": "location.stillwater",
+    "seasons": [
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.audit",
+      "skill.governance"
+    ],
+    "industries": [
+      "industry.finance"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.volunteering",
+      "open_to.mentoring",
+      "open_to.contract"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.volunteer",
+        "role.partner"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.retirement"
+      ]
+    },
+    "joined_days_ago": 59,
+    "account_status": "active"
+  },
+  {
+    "id": "m36",
+    "name": "Ingrid Solberg",
+    "initials": "IS",
+    "email": "ingrid.solberg@example.com",
+    "photo": "img/face-9366.jpg",
+    "headline": "Former HR executive, now fractional",
+    "bio": "I led HR for a manufacturer for two decades. Now I take fractional projects and mentor HR leaders.",
+    "location": "location.edina",
+    "seasons": [
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.leadership_development",
+      "skill.hr_strategy"
+    ],
+    "industries": [
+      "industry.manufacturing"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.contract",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.10_20"
+      ],
+      "hours_per_week": 15,
+      "transitions": [
+        "transition.retirement"
+      ]
+    },
+    "joined_days_ago": 53,
+    "account_status": "active"
+  },
+  {
+    "id": "m37",
+    "name": "Asha Menon",
+    "initials": "AM",
+    "email": "asha.menon@example.com",
+    "photo": "img/face-9386.jpg",
+    "headline": "Retired physician, mentor and volunteer",
+    "bio": "I practiced family medicine for 28 years. I mentor nurses and volunteer at a free clinic.",
+    "location": "location.roseville",
+    "seasons": [
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.clinical_mentoring",
+      "skill.patient_education"
+    ],
+    "industries": [
+      "industry.healthcare"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.volunteer",
+        "role.caregiver"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.retirement"
+      ]
+    },
+    "joined_days_ago": 39,
+    "account_status": "active"
+  },
+  {
+    "id": "m38",
+    "name": "Barbara Weiss",
+    "initials": "BW",
+    "email": "barbara.weiss@example.com",
+    "photo": null,
+    "headline": "Encore career in library programs",
+    "bio": "After a career in corporate training I now design library programs. I want part-time work with purpose.",
+    "location": "location.stp_mac_groveland",
+    "seasons": [
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.program_design",
+      "skill.public_speaking"
+    ],
+    "industries": [
+      "industry.education",
+      "industry.nonprofit"
+    ],
+    "arrangement": "arrangement.in_person",
+    "open_to": [
+      "open_to.part_time",
+      "open_to.volunteering"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.professional",
+        "role.volunteer"
+      ],
+      "availability": [
+        "availability.20_30"
+      ],
+      "hours_per_week": 20,
+      "transitions": [
+        "transition.career_change"
+      ]
+    },
+    "joined_days_ago": 26,
+    "account_status": "active"
+  },
+  {
+    "id": "m39",
+    "name": "Carol Jensen",
+    "initials": "CJ",
+    "email": "carol.jensen@example.com",
+    "photo": null,
+    "headline": "Retired small-business owner",
+    "bio": "I owned a gift shop for 22 years. I like helping new owners with the numbers.",
+    "location": "location.maple_grove",
+    "seasons": [
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.bookkeeping",
+      "skill.merchandising"
+    ],
+    "industries": [
+      "industry.retail"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.mentoring",
+      "open_to.contract"
+    ],
+    "experience": "experience.executive",
+    "private": {
+      "roles": [
+        "role.volunteer",
+        "role.partner"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": [
+        "transition.retirement"
+      ]
+    },
+    "joined_days_ago": 14,
+    "account_status": "active"
+  },
+  {
+    "id": "m40",
+    "name": "Rosa Delacruz",
+    "initials": "RD",
+    "email": "rosa.delacruz@example.com",
+    "photo": null,
+    "headline": "Nonprofit treasurer and former school board member",
+    "bio": "I served eight years on a school board. Now I am treasurer for two neighborhood nonprofits.",
+    "location": "location.mpls_powderhorn",
+    "seasons": [
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.budgeting",
+      "skill.governance"
+    ],
+    "industries": [
+      "industry.nonprofit",
+      "industry.education"
+    ],
+    "arrangement": "arrangement.hybrid",
+    "open_to": [
+      "open_to.volunteering",
+      "open_to.mentoring"
+    ],
+    "experience": "experience.senior",
+    "private": {
+      "roles": [
+        "role.volunteer",
+        "role.leader"
+      ],
+      "availability": [
+        "availability.flexible"
+      ],
+      "hours_per_week": null,
+      "transitions": []
+    },
+    "joined_days_ago": 2,
+    "account_status": "active"
+  }
+]

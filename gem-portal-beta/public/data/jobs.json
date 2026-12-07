@@ -1,0 +1,967 @@
+[
+  {
+    "id": "j01",
+    "company": "c01",
+    "posted_by": "p_c01_1",
+    "title": "Patient Accounts Supervisor",
+    "type": "job_type.part_time",
+    "hours_per_week": 24,
+    "hours_note": "24 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.edina",
+    "pay": {
+      "min": 38,
+      "max": 44,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.healthcare",
+    "seasons": [
+      "season.shift",
+      "season.grow"
+    ],
+    "skills": [
+      "skill.billing",
+      "skill.team_leadership",
+      "skill.epic_ehr"
+    ],
+    "experience": "experience.experienced",
+    "summary": "Lead a team of four in patient billing, three days a week.",
+    "highlights": [
+      "Supervise claims and payment posting",
+      "Coach a team of four",
+      "Set your own core hours"
+    ],
+    "posted_days_ago": 50,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j02",
+    "company": "c01",
+    "posted_by": "p_c01_1",
+    "title": "Clinic Operations Returnship",
+    "type": "job_type.returnship",
+    "hours_per_week": 30,
+    "hours_note": "30 hrs/week, 16 weeks",
+    "arrangement": "arrangement.in_person",
+    "location": "location.edina",
+    "pay": {
+      "min": 32,
+      "max": 32,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.healthcare",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.operations",
+      "skill.scheduling"
+    ],
+    "experience": "experience.experienced",
+    "summary": "A paid 16-week return to work for people coming back after time away.",
+    "highlights": [
+      "Rotate through scheduling, intake and supply",
+      "Weekly check-ins with a mentor",
+      "Path to a permanent role"
+    ],
+    "posted_days_ago": 24,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j03",
+    "company": "c01",
+    "posted_by": "p_c01_1",
+    "title": "Staff Accountant",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.edina",
+    "pay": {
+      "min": 62000,
+      "max": 72000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.healthcare",
+    "seasons": [
+      "season.launch",
+      "season.grow"
+    ],
+    "skills": [
+      "skill.reconciliations",
+      "skill.excel"
+    ],
+    "experience": "experience.early",
+    "summary": "Join a five-person finance team that closes in six days.",
+    "highlights": [
+      "Own reconciliations for two clinics",
+      "Support the annual audit",
+      "CPA exam support"
+    ],
+    "posted_days_ago": 13,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j04",
+    "company": "c02",
+    "posted_by": null,
+    "title": "Fractional Controller",
+    "type": "job_type.fractional",
+    "hours_per_week": 18,
+    "hours_note": "15 to 20 hrs/week",
+    "arrangement": "arrangement.remote",
+    "location": "location.remote_mn",
+    "pay": {
+      "min": 70,
+      "max": 85,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.nonprofit",
+    "seasons": [
+      "season.shift",
+      "season.lead",
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.month_end_close",
+      "skill.audit",
+      "skill.grant_accounting"
+    ],
+    "experience": "experience.experienced",
+    "summary": "Own the close and audit for a $9M community fund.",
+    "highlights": [
+      "Monthly close and board reports",
+      "Lead the annual audit",
+      "Restricted fund tracking"
+    ],
+    "posted_days_ago": 44,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j05",
+    "company": "c02",
+    "posted_by": null,
+    "title": "Grants Coordinator",
+    "type": "job_type.part_time",
+    "hours_per_week": 20,
+    "hours_note": "20 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.minneapolis",
+    "pay": {
+      "min": 26,
+      "max": 30,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.nonprofit",
+    "seasons": [
+      "season.launch",
+      "season.shift"
+    ],
+    "skills": [
+      "skill.grant_tracking",
+      "skill.copywriting"
+    ],
+    "experience": "experience.early",
+    "summary": "Keep 80 active grants on track, from award letter to final report.",
+    "highlights": [
+      "Track deadlines and payments",
+      "Draft grantee updates",
+      "Two office days a month"
+    ],
+    "posted_days_ago": 21,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j06",
+    "company": "c03",
+    "posted_by": null,
+    "title": "Member Services Representative",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.st_paul",
+    "pay": {
+      "min": 21,
+      "max": 24,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.finance",
+    "seasons": [
+      "season.launch"
+    ],
+    "skills": [
+      "skill.customer_service"
+    ],
+    "experience": "experience.early",
+    "summary": "Help members open accounts and solve problems at our Grand Avenue branch.",
+    "highlights": [
+      "Paid training",
+      "No weekend shifts",
+      "Tuition support"
+    ],
+    "posted_days_ago": 18,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j07",
+    "company": "c03",
+    "posted_by": null,
+    "title": "Senior Financial Analyst",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.st_paul",
+    "pay": {
+      "min": 85000,
+      "max": 100000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.finance",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.forecasting",
+      "skill.power_bi"
+    ],
+    "experience": "experience.developing",
+    "summary": "Build the forecast that guides lending decisions.",
+    "highlights": [
+      "Own the rolling forecast",
+      "Present to the CFO monthly",
+      "Compressed week available"
+    ],
+    "posted_days_ago": 54,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j08",
+    "company": "c04",
+    "posted_by": null,
+    "title": "Seasonal Tax Preparer",
+    "type": "job_type.contract",
+    "hours_per_week": 30,
+    "hours_note": "25 to 35 hrs/week, January to April",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.bloomington",
+    "pay": {
+      "min": 30,
+      "max": 38,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.finance",
+    "seasons": [
+      "season.shift",
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.tax",
+      "skill.lacerte"
+    ],
+    "experience": "experience.experienced",
+    "summary": "Prepare individual and small-business returns for tax season.",
+    "highlights": [
+      "Choose your days",
+      "Remote review allowed",
+      "Return each year if you like"
+    ],
+    "posted_days_ago": 15,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j09",
+    "company": "c04",
+    "posted_by": null,
+    "title": "Bookkeeper",
+    "type": "job_type.part_time",
+    "hours_per_week": 20,
+    "hours_note": "20 hrs/week, flexible",
+    "arrangement": "arrangement.remote",
+    "location": "location.remote_mn",
+    "pay": {
+      "min": 27,
+      "max": 32,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.finance",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.quickbooks",
+      "skill.payroll"
+    ],
+    "experience": "experience.experienced",
+    "summary": "Keep the books for a handful of family businesses on your own schedule.",
+    "highlights": [
+      "Work any hours Monday to Friday",
+      "QuickBooks Online",
+      "Steady year-round clients"
+    ],
+    "posted_days_ago": 11,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j10",
+    "company": "c05",
+    "posted_by": null,
+    "title": "Assistant Store Manager",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.roseville",
+    "pay": {
+      "min": 52000,
+      "max": 58000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.retail",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.operations",
+      "skill.recruiting"
+    ],
+    "experience": "experience.developing",
+    "summary": "Run the floor and hiring at our Rosedale store.",
+    "highlights": [
+      "Set schedule two weeks out",
+      "No overnight shifts",
+      "Path to store manager"
+    ],
+    "posted_days_ago": 32,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j11",
+    "company": "c05",
+    "posted_by": null,
+    "title": "Merchandising Analyst",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.roseville",
+    "pay": {
+      "min": 68000,
+      "max": 78000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.retail",
+    "seasons": [
+      "season.launch",
+      "season.grow"
+    ],
+    "skills": [
+      "skill.excel",
+      "skill.inventory_planning"
+    ],
+    "experience": "experience.early",
+    "summary": "Plan what goes on shelves across twelve stores.",
+    "highlights": [
+      "Weekly sales analysis",
+      "Work with buyers and stores",
+      "Two remote days a week"
+    ],
+    "posted_days_ago": 8,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j12",
+    "company": "c06",
+    "posted_by": null,
+    "title": "Production Planner",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.maple_grove",
+    "pay": {
+      "min": 70000,
+      "max": 82000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.manufacturing",
+    "seasons": [
+      "season.grow",
+      "season.shift"
+    ],
+    "skills": [
+      "skill.scheduling",
+      "skill.erp"
+    ],
+    "experience": "experience.developing",
+    "summary": "Plan production for two machining lines.",
+    "highlights": [
+      "Four-day week option",
+      "ERP training provided",
+      "Day shift only"
+    ],
+    "posted_days_ago": 25,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j13",
+    "company": "c06",
+    "posted_by": null,
+    "title": "HR Business Partner",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.maple_grove",
+    "pay": {
+      "min": 88000,
+      "max": 102000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.manufacturing",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.employee_relations",
+      "skill.leadership_development"
+    ],
+    "experience": "experience.senior",
+    "summary": "Partner with plant leaders on hiring, development and retention.",
+    "highlights": [
+      "Report to the CHRO",
+      "Hybrid three days on site",
+      "Lead the mentoring program"
+    ],
+    "posted_days_ago": 48,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j14",
+    "company": "c07",
+    "posted_by": "p_c07_1",
+    "title": "Return to Tech Engineering Program",
+    "type": "job_type.returnship",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week, 20 weeks",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.minneapolis",
+    "pay": {
+      "min": 45,
+      "max": 45,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.tech",
+    "seasons": [
+      "season.shift"
+    ],
+    "skills": [
+      "skill.python",
+      "skill.javascript"
+    ],
+    "experience": "experience.experienced",
+    "summary": "A paid 20-week return for engineers who have been away two years or more.",
+    "highlights": [
+      "Paired with a senior mentor",
+      "Refresher training in week one",
+      "Most participants hired full time"
+    ],
+    "posted_days_ago": 42,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j15",
+    "company": "c07",
+    "posted_by": "p_c07_1",
+    "title": "UX Researcher",
+    "type": "job_type.contract",
+    "hours_per_week": 30,
+    "hours_note": "30 hrs/week, 6 months",
+    "arrangement": "arrangement.remote",
+    "location": "location.remote_mn",
+    "pay": {
+      "min": 55,
+      "max": 65,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.tech",
+    "seasons": [
+      "season.grow",
+      "season.shift"
+    ],
+    "skills": [
+      "skill.user_research",
+      "skill.recruiting"
+    ],
+    "experience": "experience.developing",
+    "summary": "Interview clinic staff and turn what you hear into product decisions.",
+    "highlights": [
+      "Six-month contract",
+      "Set your own hours",
+      "Possible extension"
+    ],
+    "posted_days_ago": 7,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j16",
+    "company": "c07",
+    "posted_by": "p_c07_1",
+    "title": "Engineering Manager",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.minneapolis",
+    "pay": {
+      "min": 150000,
+      "max": 175000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.tech",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.team_leadership",
+      "skill.recruiting"
+    ],
+    "experience": "experience.senior",
+    "summary": "Lead a team of seven engineers building our scheduling product.",
+    "highlights": [
+      "Hire and grow your team",
+      "Hybrid, two days in North Loop",
+      "Fully paid parental leave"
+    ],
+    "posted_days_ago": 30,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j17",
+    "company": "c08",
+    "posted_by": null,
+    "title": "Instructional Designer",
+    "type": "job_type.part_time",
+    "hours_per_week": 20,
+    "hours_note": "20 hrs/week",
+    "arrangement": "arrangement.remote",
+    "location": "location.remote_mn",
+    "pay": {
+      "min": 34,
+      "max": 40,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.education",
+    "seasons": [
+      "season.shift",
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.instructional_design",
+      "skill.articulate"
+    ],
+    "experience": "experience.experienced",
+    "summary": "Design online courses for adult learners.",
+    "highlights": [
+      "Fully remote",
+      "Flexible hours",
+      "Small, kind team"
+    ],
+    "posted_days_ago": 20,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j18",
+    "company": "c08",
+    "posted_by": null,
+    "title": "After-school Program Lead",
+    "type": "job_type.part_time",
+    "hours_per_week": 18,
+    "hours_note": "18 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.st_paul",
+    "pay": {
+      "min": 22,
+      "max": 25,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.education",
+    "seasons": [
+      "season.launch",
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.youth_programs"
+    ],
+    "experience": "experience.early",
+    "summary": "Lead an after-school STEM club for grades 3 to 5.",
+    "highlights": [
+      "Weekday afternoons only",
+      "Curriculum provided",
+      "Summer optional"
+    ],
+    "posted_days_ago": 12,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j19",
+    "company": "c09",
+    "posted_by": null,
+    "title": "Bakery Operations Manager",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.minneapolis",
+    "pay": {
+      "min": 60000,
+      "max": 66000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.food",
+    "seasons": [
+      "season.grow"
+    ],
+    "skills": [
+      "skill.operations",
+      "skill.scheduling"
+    ],
+    "experience": "experience.developing",
+    "summary": "Run daily operations for two bakeries and our wholesale kitchen.",
+    "highlights": [
+      "Early-morning schedule",
+      "Profit sharing",
+      "All the bread you want"
+    ],
+    "posted_days_ago": 16,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j20",
+    "company": "c09",
+    "posted_by": null,
+    "title": "Part-time Bookkeeper",
+    "type": "job_type.part_time",
+    "hours_per_week": 11,
+    "hours_note": "10 to 12 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.minneapolis",
+    "pay": {
+      "min": 28,
+      "max": 32,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.food",
+    "seasons": [
+      "season.legacy",
+      "season.shift"
+    ],
+    "skills": [
+      "skill.quickbooks"
+    ],
+    "experience": "experience.senior",
+    "summary": "Keep our books current and payroll on time.",
+    "highlights": [
+      "Choose your days",
+      "One office day a week",
+      "Steady, simple books"
+    ],
+    "posted_days_ago": 5,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j21",
+    "company": "c10",
+    "posted_by": "p_c10_1",
+    "title": "Resident Care Coordinator (RN)",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.woodbury",
+    "pay": {
+      "min": 44,
+      "max": 50,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.healthcare",
+    "seasons": [
+      "season.grow",
+      "season.shift"
+    ],
+    "skills": [
+      "skill.care_coordination",
+      "skill.patient_care"
+    ],
+    "experience": "experience.developing",
+    "summary": "Coordinate care plans for 60 residents in assisted living.",
+    "highlights": [
+      "Weekday day shifts",
+      "No on-call",
+      "Self-scheduling"
+    ],
+    "posted_days_ago": 46,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j22",
+    "company": "c10",
+    "posted_by": "p_c10_1",
+    "title": "Volunteer Program Manager",
+    "type": "job_type.part_time",
+    "hours_per_week": 24,
+    "hours_note": "24 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.woodbury",
+    "pay": {
+      "min": 27,
+      "max": 31,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.healthcare",
+    "seasons": [
+      "season.legacy",
+      "season.shift"
+    ],
+    "skills": [
+      "skill.volunteer_management",
+      "skill.event_planning"
+    ],
+    "experience": "experience.senior",
+    "summary": "Recruit and support 120 volunteers across our communities.",
+    "highlights": [
+      "Three days a week",
+      "Plan resident events",
+      "Mileage covered"
+    ],
+    "posted_days_ago": 10,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j23",
+    "company": "c11",
+    "posted_by": null,
+    "title": "Food Safety Specialist",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.in_person",
+    "location": "location.eagan",
+    "pay": {
+      "min": 66000,
+      "max": 74000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.food",
+    "seasons": [
+      "season.launch",
+      "season.grow"
+    ],
+    "skills": [
+      "skill.food_safety",
+      "skill.audit"
+    ],
+    "experience": "experience.early",
+    "summary": "Keep our plant audit-ready and our food safe.",
+    "highlights": [
+      "Day shift",
+      "Certification paid",
+      "Clear path to manager"
+    ],
+    "posted_days_ago": 3,
+    "status": "active",
+    "plan": {
+      "type": "one_time",
+      "price": 375
+    }
+  },
+  {
+    "id": "j24",
+    "company": "c11",
+    "posted_by": null,
+    "title": "Fractional FP&A Lead",
+    "type": "job_type.fractional",
+    "hours_per_week": 20,
+    "hours_note": "20 hrs/week",
+    "arrangement": "arrangement.remote",
+    "location": "location.remote_mn",
+    "pay": {
+      "min": 80,
+      "max": 95,
+      "unit": "hour",
+      "currency": "USD"
+    },
+    "industry": "industry.food",
+    "seasons": [
+      "season.lead",
+      "season.legacy"
+    ],
+    "skills": [
+      "skill.fpa",
+      "skill.board_reporting"
+    ],
+    "experience": "experience.senior",
+    "summary": "Lead planning and board reporting, part time.",
+    "highlights": [
+      "Report to the CFO",
+      "Quarterly board decks",
+      "Flexible weekly schedule"
+    ],
+    "posted_days_ago": 27,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  },
+  {
+    "id": "j25",
+    "company": "c12",
+    "posted_by": null,
+    "title": "Executive Director",
+    "type": "job_type.full_time",
+    "hours_per_week": 40,
+    "hours_note": "40 hrs/week",
+    "arrangement": "arrangement.hybrid",
+    "location": "location.st_paul",
+    "pay": {
+      "min": 85000,
+      "max": 95000,
+      "unit": "year",
+      "currency": "USD"
+    },
+    "industry": "industry.nonprofit",
+    "seasons": [
+      "season.lead"
+    ],
+    "skills": [
+      "skill.fundraising",
+      "skill.board_relations"
+    ],
+    "experience": "experience.senior",
+    "summary": "Lead a small, steady team teaching adults to read.",
+    "highlights": [
+      "Report to a 9-person board",
+      "Hybrid schedule",
+      "Sabbatical after five years"
+    ],
+    "posted_days_ago": 31,
+    "status": "active",
+    "plan": {
+      "type": "monthly",
+      "price": 350
+    }
+  }
+]

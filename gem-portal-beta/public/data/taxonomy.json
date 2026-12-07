@@ -1,0 +1,912 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "generated_from": "Claude Design canvas \"GEM & Co. Site + Member Portal\"",
+    "reference_date": "2026-12-03",
+    "dates": "All dates are offsets from the day the beta is opened: *_days_ago or starts_in_days."
+  },
+  "categories": {
+    "season": {
+      "description": "Seasons of life. age_hint is shown only on the public season picker, never on a member.",
+      "values": [
+        {
+          "id": "season.launch",
+          "label": "Launch",
+          "age_hint": "21–28"
+        },
+        {
+          "id": "season.grow",
+          "label": "Grow",
+          "age_hint": "28–40"
+        },
+        {
+          "id": "season.shift",
+          "label": "Shift",
+          "age_hint": "32–55"
+        },
+        {
+          "id": "season.lead",
+          "label": "Lead",
+          "age_hint": "40–60"
+        },
+        {
+          "id": "season.legacy",
+          "label": "Legacy",
+          "age_hint": "55+"
+        }
+      ]
+    },
+    "transition": {
+      "description": "Life transitions. Private to the member and GEM & Co.",
+      "values": [
+        {
+          "id": "transition.new_baby",
+          "label": "New baby"
+        },
+        {
+          "id": "transition.caregiving",
+          "label": "Caregiving"
+        },
+        {
+          "id": "transition.divorce",
+          "label": "Divorce"
+        },
+        {
+          "id": "transition.relocation",
+          "label": "Relocation"
+        },
+        {
+          "id": "transition.empty_nest",
+          "label": "Empty nest"
+        },
+        {
+          "id": "transition.new_job",
+          "label": "New job"
+        },
+        {
+          "id": "transition.returning_to_work",
+          "label": "Returning to work"
+        },
+        {
+          "id": "transition.promotion",
+          "label": "Promotion"
+        },
+        {
+          "id": "transition.career_change",
+          "label": "Career change"
+        },
+        {
+          "id": "transition.retirement",
+          "label": "Retirement"
+        }
+      ]
+    },
+    "arrangement": {
+      "description": "Work arrangement.",
+      "values": [
+        {
+          "id": "arrangement.remote",
+          "label": "Remote"
+        },
+        {
+          "id": "arrangement.hybrid",
+          "label": "Hybrid"
+        },
+        {
+          "id": "arrangement.in_person",
+          "label": "In person"
+        }
+      ]
+    },
+    "availability": {
+      "description": "Availability. Private to the member and GEM & Co.",
+      "values": [
+        {
+          "id": "availability.under_10",
+          "label": "Under 10 hrs/week"
+        },
+        {
+          "id": "availability.10_20",
+          "label": "10 to 20 hrs/week"
+        },
+        {
+          "id": "availability.20_30",
+          "label": "20 to 30 hrs/week"
+        },
+        {
+          "id": "availability.30_39",
+          "label": "30 to 39 hrs/week"
+        },
+        {
+          "id": "availability.full_time",
+          "label": "Full time"
+        },
+        {
+          "id": "availability.flexible",
+          "label": "Flexible"
+        },
+        {
+          "id": "availability.returning",
+          "label": "Returning to work"
+        }
+      ]
+    },
+    "open_to": {
+      "description": "What a member is open to.",
+      "values": [
+        {
+          "id": "open_to.coaching",
+          "label": "Coaching"
+        },
+        {
+          "id": "open_to.mentoring",
+          "label": "Mentoring"
+        },
+        {
+          "id": "open_to.being_mentored",
+          "label": "Being mentored"
+        },
+        {
+          "id": "open_to.contract",
+          "label": "Contract"
+        },
+        {
+          "id": "open_to.part_time",
+          "label": "Part time"
+        },
+        {
+          "id": "open_to.full_time",
+          "label": "Full time"
+        },
+        {
+          "id": "open_to.volunteering",
+          "label": "Volunteering"
+        }
+      ]
+    },
+    "experience": {
+      "description": "Experience level.",
+      "values": [
+        {
+          "id": "experience.early",
+          "label": "Early career",
+          "years": "0 to 2"
+        },
+        {
+          "id": "experience.developing",
+          "label": "Developing",
+          "years": "3 to 5"
+        },
+        {
+          "id": "experience.experienced",
+          "label": "Experienced",
+          "years": "6 to 10"
+        },
+        {
+          "id": "experience.senior",
+          "label": "Senior",
+          "years": "11 to 20"
+        },
+        {
+          "id": "experience.executive",
+          "label": "Executive",
+          "years": "20+"
+        }
+      ]
+    },
+    "role": {
+      "description": "Roles held. Private to the member and GEM & Co.",
+      "values": [
+        {
+          "id": "role.professional",
+          "label": "Professional"
+        },
+        {
+          "id": "role.parent",
+          "label": "Parent"
+        },
+        {
+          "id": "role.caregiver",
+          "label": "Caregiver"
+        },
+        {
+          "id": "role.partner",
+          "label": "Partner"
+        },
+        {
+          "id": "role.leader",
+          "label": "Leader"
+        },
+        {
+          "id": "role.volunteer",
+          "label": "Volunteer"
+        }
+      ]
+    },
+    "job_type": {
+      "description": "Job types.",
+      "values": [
+        {
+          "id": "job_type.full_time",
+          "label": "Full time"
+        },
+        {
+          "id": "job_type.part_time",
+          "label": "Part time"
+        },
+        {
+          "id": "job_type.contract",
+          "label": "Contract"
+        },
+        {
+          "id": "job_type.returnship",
+          "label": "Returnship"
+        },
+        {
+          "id": "job_type.fractional",
+          "label": "Fractional"
+        }
+      ]
+    },
+    "event_type": {
+      "description": "Event types.",
+      "values": [
+        {
+          "id": "event_type.workshop",
+          "label": "Workshop"
+        },
+        {
+          "id": "event_type.career_fair",
+          "label": "Career fair"
+        },
+        {
+          "id": "event_type.member_meetup",
+          "label": "Member meetup"
+        }
+      ]
+    },
+    "industry": {
+      "description": "Industries.",
+      "values": [
+        {
+          "id": "industry.healthcare",
+          "label": "Healthcare"
+        },
+        {
+          "id": "industry.nonprofit",
+          "label": "Nonprofit"
+        },
+        {
+          "id": "industry.finance",
+          "label": "Finance"
+        },
+        {
+          "id": "industry.retail",
+          "label": "Retail"
+        },
+        {
+          "id": "industry.manufacturing",
+          "label": "Manufacturing"
+        },
+        {
+          "id": "industry.tech",
+          "label": "Tech"
+        },
+        {
+          "id": "industry.education",
+          "label": "Education"
+        },
+        {
+          "id": "industry.food",
+          "label": "Food"
+        },
+        {
+          "id": "industry.legal",
+          "label": "Legal"
+        },
+        {
+          "id": "industry.government",
+          "label": "Government"
+        },
+        {
+          "id": "industry.hospitality",
+          "label": "Hospitality"
+        },
+        {
+          "id": "industry.insurance",
+          "label": "Insurance"
+        },
+        {
+          "id": "industry.real_estate",
+          "label": "Real estate"
+        },
+        {
+          "id": "industry.marketing_and_media",
+          "label": "Marketing and media"
+        },
+        {
+          "id": "industry.energy",
+          "label": "Energy"
+        }
+      ]
+    },
+    "flexibility": {
+      "description": "Flexibility an employer offers.",
+      "values": [
+        {
+          "id": "flexibility.part_time_schedules",
+          "label": "Part-time schedules"
+        },
+        {
+          "id": "flexibility.hybrid_for_office_roles",
+          "label": "Hybrid for office roles"
+        },
+        {
+          "id": "flexibility.remote",
+          "label": "Remote"
+        },
+        {
+          "id": "flexibility.returnships",
+          "label": "Returnships"
+        },
+        {
+          "id": "flexibility.job_sharing",
+          "label": "Job sharing"
+        },
+        {
+          "id": "flexibility.compressed_weeks",
+          "label": "Compressed weeks"
+        },
+        {
+          "id": "flexibility.self_scheduling",
+          "label": "Self-scheduling"
+        },
+        {
+          "id": "flexibility.flexible_hours",
+          "label": "Flexible hours"
+        },
+        {
+          "id": "flexibility.seasonal_contracts",
+          "label": "Seasonal contracts"
+        },
+        {
+          "id": "flexibility.four_day_weeks",
+          "label": "Four-day weeks"
+        },
+        {
+          "id": "flexibility.fractional_roles",
+          "label": "Fractional roles"
+        },
+        {
+          "id": "flexibility.early_and_late_shifts",
+          "label": "Early and late shifts"
+        }
+      ]
+    },
+    "location": {
+      "description": "Twin Cities locations. region drives the location filter.",
+      "values": [
+        {
+          "id": "location.mpls_downtown",
+          "label": "Minneapolis, Downtown",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_kingfield",
+          "label": "Minneapolis, Kingfield",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_longfellow",
+          "label": "Minneapolis, Longfellow",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_north_loop",
+          "label": "Minneapolis, North Loop",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_northeast",
+          "label": "Minneapolis, Northeast",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_powderhorn",
+          "label": "Minneapolis, Powderhorn",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_seward",
+          "label": "Minneapolis, Seward",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.mpls_uptown",
+          "label": "Minneapolis, Uptown",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.minneapolis",
+          "label": "Minneapolis",
+          "region": "minneapolis"
+        },
+        {
+          "id": "location.stp_frogtown",
+          "label": "St. Paul, Frogtown",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.stp_highland_park",
+          "label": "St. Paul, Highland Park",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.stp_mac_groveland",
+          "label": "St. Paul, Mac-Groveland",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.stp_midway",
+          "label": "St. Paul, Midway",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.stp_payne_phalen",
+          "label": "St. Paul, Payne-Phalen",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.stp_summit_university",
+          "label": "St. Paul, Summit-University",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.stp_lowertown",
+          "label": "St. Paul, Lowertown",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.st_paul",
+          "label": "St. Paul",
+          "region": "st_paul"
+        },
+        {
+          "id": "location.bloomington",
+          "label": "Bloomington",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.eagan",
+          "label": "Eagan",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.edina",
+          "label": "Edina",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.maple_grove",
+          "label": "Maple Grove",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.roseville",
+          "label": "Roseville",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.stillwater",
+          "label": "Stillwater",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.woodbury",
+          "label": "Woodbury",
+          "region": "suburbs"
+        },
+        {
+          "id": "location.remote_mn",
+          "label": "Remote, Minnesota",
+          "region": "remote"
+        }
+      ]
+    },
+    "skill": {
+      "description": "Skills. Grows over time: add values, never rename ids.",
+      "values": [
+        {
+          "id": "skill.month_end_close",
+          "label": "Month-end close",
+          "group": "finance"
+        },
+        {
+          "id": "skill.reconciliations",
+          "label": "Reconciliations",
+          "group": "finance"
+        },
+        {
+          "id": "skill.audit",
+          "label": "Audit",
+          "group": "finance"
+        },
+        {
+          "id": "skill.audit_prep",
+          "label": "Audit prep",
+          "group": "finance"
+        },
+        {
+          "id": "skill.budgeting",
+          "label": "Budgeting",
+          "group": "finance"
+        },
+        {
+          "id": "skill.forecasting",
+          "label": "Forecasting",
+          "group": "finance"
+        },
+        {
+          "id": "skill.fpa",
+          "label": "FP&A",
+          "group": "finance"
+        },
+        {
+          "id": "skill.treasury",
+          "label": "Treasury",
+          "group": "finance"
+        },
+        {
+          "id": "skill.tax",
+          "label": "Tax",
+          "group": "finance"
+        },
+        {
+          "id": "skill.payroll",
+          "label": "Payroll",
+          "group": "finance"
+        },
+        {
+          "id": "skill.bookkeeping",
+          "label": "Bookkeeping",
+          "group": "finance"
+        },
+        {
+          "id": "skill.grant_accounting",
+          "label": "Grant accounting",
+          "group": "finance"
+        },
+        {
+          "id": "skill.pl_management",
+          "label": "P&L management",
+          "group": "finance"
+        },
+        {
+          "id": "skill.billing",
+          "label": "Medical billing",
+          "group": "finance"
+        },
+        {
+          "id": "skill.governance",
+          "label": "Governance",
+          "group": "leadership"
+        },
+        {
+          "id": "skill.board_reporting",
+          "label": "Board reporting",
+          "group": "leadership"
+        },
+        {
+          "id": "skill.board_relations",
+          "label": "Board relations",
+          "group": "leadership"
+        },
+        {
+          "id": "skill.strategy",
+          "label": "Strategy",
+          "group": "leadership"
+        },
+        {
+          "id": "skill.firm_management",
+          "label": "Firm management",
+          "group": "leadership"
+        },
+        {
+          "id": "skill.team_leadership",
+          "label": "Team leadership",
+          "group": "leadership"
+        },
+        {
+          "id": "skill.multi_site_ops",
+          "label": "Multi-site operations",
+          "group": "operations"
+        },
+        {
+          "id": "skill.operations",
+          "label": "Operations",
+          "group": "operations"
+        },
+        {
+          "id": "skill.scheduling",
+          "label": "Scheduling",
+          "group": "operations"
+        },
+        {
+          "id": "skill.project_planning",
+          "label": "Project planning",
+          "group": "operations"
+        },
+        {
+          "id": "skill.vendor_management",
+          "label": "Vendor management",
+          "group": "operations"
+        },
+        {
+          "id": "skill.inventory_planning",
+          "label": "Inventory planning",
+          "group": "operations"
+        },
+        {
+          "id": "skill.quality",
+          "label": "Quality",
+          "group": "operations"
+        },
+        {
+          "id": "skill.food_safety",
+          "label": "Food safety",
+          "group": "operations"
+        },
+        {
+          "id": "skill.event_planning",
+          "label": "Event planning",
+          "group": "operations"
+        },
+        {
+          "id": "skill.recruiting",
+          "label": "Recruiting",
+          "group": "people"
+        },
+        {
+          "id": "skill.benefits",
+          "label": "Benefits",
+          "group": "people"
+        },
+        {
+          "id": "skill.employee_relations",
+          "label": "Employee relations",
+          "group": "people"
+        },
+        {
+          "id": "skill.leadership_development",
+          "label": "Leadership development",
+          "group": "people"
+        },
+        {
+          "id": "skill.hr_strategy",
+          "label": "HR strategy",
+          "group": "people"
+        },
+        {
+          "id": "skill.staff_training",
+          "label": "Staff training",
+          "group": "people"
+        },
+        {
+          "id": "skill.volunteer_management",
+          "label": "Volunteer management",
+          "group": "people"
+        },
+        {
+          "id": "skill.patient_care",
+          "label": "Patient care",
+          "group": "health"
+        },
+        {
+          "id": "skill.care_coordination",
+          "label": "Care coordination",
+          "group": "health"
+        },
+        {
+          "id": "skill.clinical_leadership",
+          "label": "Clinical leadership",
+          "group": "health"
+        },
+        {
+          "id": "skill.clinical_review",
+          "label": "Clinical review",
+          "group": "health"
+        },
+        {
+          "id": "skill.clinical_mentoring",
+          "label": "Clinical mentoring",
+          "group": "health"
+        },
+        {
+          "id": "skill.patient_education",
+          "label": "Patient education",
+          "group": "health"
+        },
+        {
+          "id": "skill.epic_ehr",
+          "label": "Epic EHR",
+          "group": "health"
+        },
+        {
+          "id": "skill.instructional_design",
+          "label": "Instructional design",
+          "group": "education"
+        },
+        {
+          "id": "skill.curriculum_design",
+          "label": "Curriculum design",
+          "group": "education"
+        },
+        {
+          "id": "skill.classroom_support",
+          "label": "Classroom support",
+          "group": "education"
+        },
+        {
+          "id": "skill.stem",
+          "label": "STEM",
+          "group": "education"
+        },
+        {
+          "id": "skill.youth_programs",
+          "label": "Youth programs",
+          "group": "education"
+        },
+        {
+          "id": "skill.program_design",
+          "label": "Program design",
+          "group": "education"
+        },
+        {
+          "id": "skill.public_speaking",
+          "label": "Public speaking",
+          "group": "communication"
+        },
+        {
+          "id": "skill.copywriting",
+          "label": "Copywriting",
+          "group": "communication"
+        },
+        {
+          "id": "skill.social_media",
+          "label": "Social media",
+          "group": "marketing"
+        },
+        {
+          "id": "skill.brand_strategy",
+          "label": "Brand strategy",
+          "group": "marketing"
+        },
+        {
+          "id": "skill.merchandising",
+          "label": "Merchandising",
+          "group": "marketing"
+        },
+        {
+          "id": "skill.customer_service",
+          "label": "Customer service",
+          "group": "operations"
+        },
+        {
+          "id": "skill.grant_writing",
+          "label": "Grant writing",
+          "group": "nonprofit"
+        },
+        {
+          "id": "skill.grant_tracking",
+          "label": "Grant tracking",
+          "group": "nonprofit"
+        },
+        {
+          "id": "skill.fundraising",
+          "label": "Fundraising",
+          "group": "nonprofit"
+        },
+        {
+          "id": "skill.donor_relations",
+          "label": "Donor relations",
+          "group": "nonprofit"
+        },
+        {
+          "id": "skill.contracts",
+          "label": "Contracts",
+          "group": "legal"
+        },
+        {
+          "id": "skill.legal_research",
+          "label": "Legal research",
+          "group": "legal"
+        },
+        {
+          "id": "skill.python",
+          "label": "Python",
+          "group": "tech"
+        },
+        {
+          "id": "skill.javascript",
+          "label": "JavaScript",
+          "group": "tech"
+        },
+        {
+          "id": "skill.sql",
+          "label": "SQL",
+          "group": "tech"
+        },
+        {
+          "id": "skill.code_review",
+          "label": "Code review",
+          "group": "tech"
+        },
+        {
+          "id": "skill.user_research",
+          "label": "User research",
+          "group": "tech"
+        },
+        {
+          "id": "skill.roadmaps",
+          "label": "Product roadmaps",
+          "group": "tech"
+        },
+        {
+          "id": "skill.stakeholder_management",
+          "label": "Stakeholder management",
+          "group": "tech"
+        },
+        {
+          "id": "skill.excel",
+          "label": "Excel",
+          "group": "tools"
+        },
+        {
+          "id": "skill.power_bi",
+          "label": "Power BI",
+          "group": "tools"
+        },
+        {
+          "id": "skill.tableau",
+          "label": "Tableau",
+          "group": "tools"
+        },
+        {
+          "id": "skill.netsuite",
+          "label": "NetSuite",
+          "group": "tools"
+        },
+        {
+          "id": "skill.quickbooks",
+          "label": "QuickBooks",
+          "group": "tools"
+        },
+        {
+          "id": "skill.lacerte",
+          "label": "Lacerte",
+          "group": "tools"
+        },
+        {
+          "id": "skill.erp",
+          "label": "ERP systems",
+          "group": "tools"
+        },
+        {
+          "id": "skill.figma",
+          "label": "Figma",
+          "group": "tools"
+        },
+        {
+          "id": "skill.articulate",
+          "label": "Articulate",
+          "group": "tools"
+        },
+        {
+          "id": "skill.canva",
+          "label": "Canva",
+          "group": "tools"
+        }
+      ]
+    }
+  }
+}

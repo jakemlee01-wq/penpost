@@ -98,7 +98,7 @@
     if (!sessionStorage.getItem("pv")) {
       sessionStorage.setItem("pv", "1");
       var ref = null;
-      try { ref = document.referrer ? new URL(document.referrer).hostname : null; } catch (e) {}
+      try { ref = new URLSearchParams(location.search).get("ref") || (document.referrer ? new URL(document.referrer).hostname : null); } catch (e) {}
       var k = "sb_publishable_Wvv9-aF8g2EkPIKmUkdHOQ_559IgHYt";
       fetch("https://nfqsximbspqhzfmkypdn.supabase.co/rest/v1/rpc/flint_log_visit", {
         method: "POST",

@@ -2,17 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // Home page sends visitors to the GBP checklist. The Problem Solver stays at penpost.co/?app and any #/ link.
-      (function () {
-        var l = window.location;
-        if ((l.pathname === "/" || l.pathname === "/index.html") && !l.hash && l.search.indexOf("app") === -1) {
-          var ref = "";
-          try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
-          l.replace("/gbp-suspended/" + (ref ? "?ref=" + encodeURIComponent(ref) : ""));
-        }
-      })();
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PenPost Problem Solver</title>
     <meta name="description" content="Describe a problem and the solution you want. Two independent AI models solve it together, one making and one checking." />
